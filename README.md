@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Live English subtitles for any call, meeting or video on your Mac: Zoom, Microsoft Teams, Google Meet, FaceTime, WhatsApp, YouTube and more.</b><br>
-  Arabic · Italian · Spanish · Portuguese · Chinese · Japanese → English.<br>
+  Arabic · Italian · Spanish · Portuguese · Chinese · Japanese, and 90+ more languages → English.<br>
   On-device AI (OpenAI Whisper on Apple Silicon). Free, open source, offline and private.
 </p>
 
@@ -73,7 +73,9 @@ hard-of-hearing users get captions for any audio on the Mac.
   sound routing to change.
 - ⚡ **Real time.** A grey draft line updates while someone speaks. About 1–2
   seconds after they pause, it becomes the final line.
-- 🌍 **Six spoken languages plus auto-detect**, all translated into English.
+- 🌍 **99 languages → English.** Six are one click away in the menu (Arabic,
+  Italian, Spanish, Portuguese, Chinese, Japanese), and every other
+  language works through auto-detect or `--from <code>`.
 - 📝 **Optional recording.** Saves the call audio, a transcript with the
   original text next to the English, and synced `.srt` subtitles.
 - ☕ **Native menu bar app.** Start, stop, pick the language and toggle
@@ -164,6 +166,11 @@ press **Start Captions** and play a foreign-language YouTube video.
 
 ## Supported languages and platforms
 
+Arabica captions **99 spoken languages in English**, every language
+OpenAI Whisper supports.
+
+**In the app menu** (tested end to end):
+
 | Spoken language | Captions | CLI flag |
 |---|---|---|
 | Arabic | English | `--from ar` |
@@ -172,7 +179,53 @@ press **Start Captions** and play a foreign-language YouTube video.
 | Portuguese | English | `--from pt` |
 | Chinese (Mandarin) | English | `--from zh` |
 | Japanese | English | `--from ja` |
-| Auto-detect (any language Whisper knows) | English | `--from auto` |
+| Auto-detect: any language below | English | `--from auto` |
+
+**All other languages:** choose **Auto-detect** in the app, or pass the
+language code on the command line. For example, `uv run arabica --from de`
+captions German, and `--from ko` captions Korean.
+
+<details>
+<summary><b>Full list: all 100 Whisper languages and their codes</b> (click to expand)</summary>
+
+| Language | Code | Language | Code | Language | Code | Language | Code |
+|---|---|---|---|---|---|---|---|
+| Afrikaans | `af` | French | `fr` | Lithuanian | `lt` | Sindhi | `sd` |
+| Albanian | `sq` | Galician | `gl` | Luxembourgish | `lb` | Sinhala | `si` |
+| Amharic | `am` | Georgian | `ka` | Macedonian | `mk` | Slovak | `sk` |
+| Arabic | `ar` | German | `de` | Malagasy | `mg` | Slovenian | `sl` |
+| Armenian | `hy` | Greek | `el` | Malay | `ms` | Somali | `so` |
+| Assamese | `as` | Gujarati | `gu` | Malayalam | `ml` | Spanish | `es` |
+| Azerbaijani | `az` | Haitian Creole | `ht` | Maltese | `mt` | Sundanese | `su` |
+| Bashkir | `ba` | Hausa | `ha` | Maori | `mi` | Swahili | `sw` |
+| Basque | `eu` | Hawaiian | `haw` | Marathi | `mr` | Swedish | `sv` |
+| Belarusian | `be` | Hebrew | `he` | Mongolian | `mn` | Tagalog | `tl` |
+| Bengali | `bn` | Hindi | `hi` | Myanmar | `my` | Tajik | `tg` |
+| Bosnian | `bs` | Hungarian | `hu` | Nepali | `ne` | Tamil | `ta` |
+| Breton | `br` | Icelandic | `is` | Norwegian | `no` | Tatar | `tt` |
+| Bulgarian | `bg` | Indonesian | `id` | Nynorsk | `nn` | Telugu | `te` |
+| Cantonese | `yue` | Italian | `it` | Occitan | `oc` | Thai | `th` |
+| Catalan | `ca` | Japanese | `ja` | Pashto | `ps` | Tibetan | `bo` |
+| Chinese | `zh` | Javanese | `jw` | Persian | `fa` | Turkish | `tr` |
+| Croatian | `hr` | Kannada | `kn` | Polish | `pl` | Turkmen | `tk` |
+| Czech | `cs` | Kazakh | `kk` | Portuguese | `pt` | Ukrainian | `uk` |
+| Danish | `da` | Khmer | `km` | Punjabi | `pa` | Urdu | `ur` |
+| Dutch | `nl` | Korean | `ko` | Romanian | `ro` | Uzbek | `uz` |
+| English | `en` | Lao | `lo` | Russian | `ru` | Vietnamese | `vi` |
+| Estonian | `et` | Latin | `la` | Sanskrit | `sa` | Welsh | `cy` |
+| Faroese | `fo` | Latvian | `lv` | Serbian | `sr` | Yiddish | `yi` |
+| Finnish | `fi` | Lingala | `ln` | Shona | `sn` | Yoruba | `yo` |
+
+`en` (English) is transcribed rather than translated, so you get English
+captions of English speech.
+
+</details>
+
+Quality depends on the language. Widely spoken languages (Spanish,
+French, German, Italian, Portuguese, Japanese, Chinese, Russian, Korean,
+Arabic and others) translate well. Languages with less training data are
+less accurate. See the [Whisper paper](https://cdn.openai.com/papers/whisper.pdf)
+for per-language results.
 
 | Platform | Status |
 |---|---|
@@ -271,6 +324,17 @@ above).
 </details>
 
 <details>
+<summary><b>Which languages does Arabica support?</b></summary>
+
+99 spoken languages, all captioned in English. Arabic, Italian, Spanish,
+Portuguese, Chinese and Japanese are in the app menu. German, French, Korean,
+Russian, Hindi, Turkish, Dutch, Polish, Ukrainian, Vietnamese, Indonesian,
+Hebrew, Persian, Urdu and every other Whisper language work through
+**Auto-detect** or `--from <code>`. See the
+[full list](#supported-languages-and-platforms).
+</details>
+
+<details>
 <summary><b>Can it translate into languages other than English?</b></summary>
 
 Not yet. Whisper's built-in translation outputs English. Other target
@@ -336,4 +400,4 @@ Arabica is free software, released under the
 Whisper model weights © OpenAI (MIT). The downloadable app bundles
 [uv](https://github.com/astral-sh/uv) (MIT / Apache-2.0).
 
-<sub>Keywords: live captions mac, real-time translation mac, live subtitles zoom, teams live translation, google meet translated captions, AI meeting translator, offline speech translation, whisper mac app, apple silicon transcription, arabic to english live translation, spanish to english live translation, chinese to english subtitles, japanese to english live captions, accessibility captions for deaf and hard of hearing.</sub>
+<sub>Keywords: live captions mac, real-time translation mac, live subtitles zoom, teams live translation, google meet translated captions, AI meeting translator, offline speech translation, whisper mac app, apple silicon transcription, arabic to english live translation, spanish to english live translation, german to english live captions, french to english live translation, korean to english subtitles, russian to english live translation, hindi to english captions, chinese to english subtitles, japanese to english live captions, accessibility captions for deaf and hard of hearing.</sub>

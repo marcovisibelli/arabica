@@ -129,9 +129,13 @@ def run_terminal(p: Pipeline):
 
 def main():
     ap = argparse.ArgumentParser(description="Arabica — live captions in English for Mac system audio")
-    ap.add_argument("--from", dest="source_lang", choices=list(LANGUAGES), default="ar",
+    from mlx_whisper.tokenizer import LANGUAGES as WHISPER_LANGUAGES  # all ~100 Whisper languages
+
+    all_codes = list(LANGUAGES) + [c for c in WHISPER_LANGUAGES if c not in LANGUAGES]
+    ap.add_argument("--from", dest="source_lang", choices=all_codes, default="ar", metavar="LANG",
                     help="spoken language: ar (Arabic, default), it (Italian), es (Spanish), "
-                         "pt (Portuguese), zh (Chinese), ja (Japanese), auto (detect per sentence)")
+                         "pt (Portuguese), zh (Chinese), ja (Japanese), auto (detect per sentence), "
+                         "or any other Whisper language code, e.g. de, fr, ko, ru, hi, tr (see README)")
     ap.add_argument("--record", action="store_true",
                     help="save the call audio (audio.wav) and original-language text in the session folder")
     ap.add_argument("--file", help="translate an audio/video file instead of system audio (testing)")
@@ -144,7 +148,8 @@ def main():
     ap.add_argument("--no-ui", action="store_true", help="print captions in the terminal only")
     args = ap.parse_args()
 
-    label = "any language" if args.source_lang == "auto" else LANGUAGES[args.source_lang]
+    label = ("any language" if args.source_lang == "auto"
+             else LANGUAGES.get(args.source_lang) or WHISPER_LANGUAGES[args.source_lang].title())
     print(f"Loading {args.model} (first run downloads ~3 GB)…", flush=True)
     tr = Translator(args.model, args.source_lang)
     tr.warm_up()
