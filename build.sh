@@ -77,7 +77,7 @@ echo "• Arabica.app"
 APP="$ROOT/Arabica.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O -o "$APP/Contents/MacOS/Arabica" capture/app/main.swift capture/app/ControlView.swift
+swiftc -O -o "$APP/Contents/MacOS/Arabica" capture/app/*.swift
 
 # Icon + in-app logo, rendered from assets/logo.svg
 ICON_TMP=$(mktemp -d)

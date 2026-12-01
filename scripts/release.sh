@@ -20,7 +20,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/bin" "$APP/Contents/Reso
 
 echo "• compiling (arm64)"
 swiftc -O -target arm64-apple-macos14.0 -o "$APP/Contents/MacOS/Arabica" \
-  capture/app/main.swift capture/app/ControlView.swift
+  capture/app/*.swift
 swiftc -O -target arm64-apple-macos14.0 -o "$APP/Contents/Resources/bin/sysaudio" capture/SystemAudioCapture.swift
 swiftc -O -target arm64-apple-macos14.0 -o "$APP/Contents/Resources/bin/arabica-overlay" capture/CaptionOverlay.swift
 cp "$UV_BIN" "$APP/Contents/Resources/bin/uv"

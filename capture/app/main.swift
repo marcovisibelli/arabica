@@ -95,7 +95,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let atLogin = ev?.eventID == AEEventID(kAEOpenApplication)
             && ev?.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue
                == OSType(keyAELaunchedAsLogInItem)
-        if !atLogin { showWindow() }
+        if !atLogin {
+            let hold = Double(ProcessInfo.processInfo.environment["ARABICA_SPLASH_SECONDS"] ?? "") ?? 2.2
+            splash.show(seconds: hold) { [weak self] in self?.showWindow() }
+        }
         let env = ProcessInfo.processInfo.environment
         if env["ARABICA_AUTOSTART"] == "1" { startEngine() }
         if env["ARABICA_SHOWMENU"] == "1" {  // used to take README screenshots
@@ -127,6 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     var window: NSWindow?
     let model = Model()
+    let splash = SplashController()
 
     func wireModel() {
         model.onLang = { [weak self] l in
