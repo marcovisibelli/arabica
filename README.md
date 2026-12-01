@@ -89,7 +89,7 @@ hard-of-hearing users get captions for any audio on the Mac.
 [accessibility captions](https://marcovisibelli.github.io/arabica/accessibility-live-captions-mac.html)
 
 <p align="center">
-  <img src="docs/splash.png" width="460" alt="Arabica splash screen: free AI live captions for your Mac">
+  <img src="docs/splash.gif" width="520" alt="Arabica: real-time AI translation for every call on your Mac, 99 languages to English">
 </p>
 
 <p align="center">

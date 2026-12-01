@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             && ev?.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue
                == OSType(keyAELaunchedAsLogInItem)
         if !atLogin {
-            let hold = Double(ProcessInfo.processInfo.environment["ARABICA_SPLASH_SECONDS"] ?? "") ?? 2.2
+            let hold = Double(ProcessInfo.processInfo.environment["ARABICA_SPLASH_SECONDS"] ?? "") ?? 2.6
             splash.show(seconds: hold) { [weak self] in self?.showWindow() }
         }
         let env = ProcessInfo.processInfo.environment
