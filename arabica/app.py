@@ -1,8 +1,10 @@
-"""Arabica — live English captions for Arabic or Italian audio playing on this Mac.
+"""Arabica — live English captions for Arabic, Italian, Spanish,
+Portuguese, Chinese or Japanese audio playing on this Mac.
 
     uv run arabica                    # Arabic -> English, whatever the Mac is playing
     uv run arabica --from it          # Italian -> English
-    uv run arabica --from auto        # detect Arabic/Italian per sentence
+    uv run arabica --from es          # Spanish -> English (also pt, zh, ja)
+    uv run arabica --from auto        # detect the language per sentence
     uv run arabica --record           # also save the call audio + original-language text
     uv run arabica --file talk.mp3    # test with a file instead
     uv run arabica --no-ui            # print captions in the terminal only
@@ -16,15 +18,13 @@ import signal
 import sys
 import threading
 import time
-from pathlib import Path
 
 import numpy as np
 
 from .audio import SR, Segmenter, file_audio, system_audio
+from .paths import SESSIONS
 from .recorder import Session
 from .translator import DEFAULT_MODEL, LANGUAGES, Translator
-
-ROOT = Path(__file__).resolve().parent.parent
 
 
 class Pipeline:
@@ -130,7 +130,8 @@ def run_terminal(p: Pipeline):
 def main():
     ap = argparse.ArgumentParser(description="Arabica — live captions in English for Mac system audio")
     ap.add_argument("--from", dest="source_lang", choices=list(LANGUAGES), default="ar",
-                    help="spoken language: ar (Arabic, default), it (Italian), auto (detect per sentence)")
+                    help="spoken language: ar (Arabic, default), it (Italian), es (Spanish), "
+                         "pt (Portuguese), zh (Chinese), ja (Japanese), auto (detect per sentence)")
     ap.add_argument("--record", action="store_true",
                     help="save the call audio (audio.wav) and original-language text in the session folder")
     ap.add_argument("--file", help="translate an audio/video file instead of system audio (testing)")
@@ -143,12 +144,12 @@ def main():
     ap.add_argument("--no-ui", action="store_true", help="print captions in the terminal only")
     args = ap.parse_args()
 
-    label = LANGUAGES[args.source_lang]
+    label = "any language" if args.source_lang == "auto" else LANGUAGES[args.source_lang]
     print(f"Loading {args.model} (first run downloads ~3 GB)…", flush=True)
     tr = Translator(args.model, args.source_lang)
     tr.warm_up()
 
-    session = Session(ROOT / "sessions", label, record_audio=args.record)
+    session = Session(SESSIONS, label, record_audio=args.record)
     print(f"Ready — {label} → English.", flush=True)
     print(f"Saving to {session.dir}{'  (recording audio)' if args.record else ''}", flush=True)
 

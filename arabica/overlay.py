@@ -6,26 +6,17 @@ import json
 import queue
 import subprocess
 import threading
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-HELPER = ROOT / "bin" / "arabica-overlay"
-SOURCE = ROOT / "capture" / "CaptionOverlay.swift"
-
-
-def ensure_built() -> None:
-    if not HELPER.exists() or HELPER.stat().st_mtime < SOURCE.stat().st_mtime:
-        print("Building caption overlay…")
-        subprocess.run(["swiftc", "-O", "-o", str(HELPER), str(SOURCE)], check=True)
+from .paths import helper
 
 
 class Overlay:
     def __init__(self, events: queue.Queue, font_size: int = 26, history: int = 2,
                  status: str = "Arabica · listening…", badge: str = "", recording: bool = False):
-        ensure_built()
+        exe = helper("arabica-overlay", "CaptionOverlay.swift")
         self.events = events
         self.proc = subprocess.Popen(
-            [str(HELPER), str(history), str(font_size), status, badge, "rec" if recording else ""],
+            [str(exe), str(history), str(font_size), status, badge, "rec" if recording else ""],
             stdin=subprocess.PIPE, text=True, encoding="utf-8",
         )
 

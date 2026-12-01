@@ -1,91 +1,152 @@
 <p align="center">
-  <img src="docs/logo.png" width="128" alt="Arabica logo">
+  <img src="docs/logo.png" width="120" alt="Arabica logo: free AI live captions and real-time translation for Mac">
 </p>
 
-<h1 align="center">Arabica</h1>
-<p align="center"><b>Free live captions for your Mac.</b><br>
-Arabic or Italian speech in any call or video → English subtitles, in real time, 100% on your Mac.</p>
+<h1 align="center">Arabica: free AI live captions &amp; real-time translation for Mac</h1>
 
 <p align="center">
-  <img src="docs/captions.png" width="820" alt="Arabica caption bar translating Arabic to English">
+  <b>Live English subtitles for any call, meeting or video on your Mac: Zoom, Microsoft Teams, Google Meet, FaceTime, WhatsApp, YouTube and more.</b><br>
+  Arabic · Italian · Spanish · Portuguese · Chinese · Japanese → English.<br>
+  On-device AI (OpenAI Whisper on Apple Silicon). Free, open source, offline and private.
 </p>
 
----
-
-## What it is
-
-Arabica listens to whatever your Mac is playing (Zoom, Microsoft Teams,
-Google Meet, WhatsApp, YouTube and so on) and shows **live English captions**
-in a floating bar that stays on top of every window.
-
-- **Free and private.** Speech recognition and translation run locally with
-  [Whisper large-v3](https://github.com/openai/whisper) on Apple Silicon via
-  [MLX](https://github.com/ml-explore/mlx). No account, no API key, no cloud:
-  your calls never leave your Mac.
-- **No audio setup.** It captures system audio with Apple's ScreenCaptureKit,
-  so there's no virtual audio driver to install and no output routing to change.
-- **Arabic, Italian or auto-detect → English.**
-- **Live.** A grey draft line updates while someone speaks. When they pause,
-  it becomes the final white line, about 1–2 seconds later.
-- **Optional recording.** Saves the call audio, a transcript with the original
-  text next to the English, and an `.srt` subtitle file that plays in sync
-  with the audio.
-- **Lives in the menu bar.** Start, stop, choose the language and toggle
-  recording without touching the terminal.
+<p align="center">
+  <b>English</b> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.zh.md">中文</a> · <a href="docs/i18n/README.ja.md">日本語</a>
+</p>
 
 <p align="center">
-  <img src="docs/control-window.png" width="380" alt="Arabica control window">
+  <a href="https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip"><img src="https://img.shields.io/badge/Download-Arabica%20for%20Mac-6b3a1f?style=for-the-badge&logo=apple&logoColor=white" alt="Download Arabica for Mac"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/marcovisibelli/arabica/releases/latest"><img src="https://img.shields.io/github/v/release/marcovisibelli/arabica?color=6b3a1f" alt="Latest release"></a>
+  <a href="https://github.com/marcovisibelli/arabica/releases"><img src="https://img.shields.io/github/downloads/marcovisibelli/arabica/total?color=6b3a1f" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/macOS-14.2%2B-black?logo=apple" alt="macOS 14.2+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20%7C%20M2%20%7C%20M3%20%7C%20M4-black" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/AI-on--device-2ea44f" alt="On-device AI">
+  <img src="https://img.shields.io/badge/cloud-none-2ea44f" alt="No cloud">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="GPL-2.0 license"></a>
+  <a href="https://github.com/marcovisibelli/arabica/stargazers"><img src="https://img.shields.io/github/stars/marcovisibelli/arabica?style=social" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.gif" width="860" alt="Arabica translating Arabic speech into live English captions on a Mac">
+</p>
+
+**Arabica** is a free **AI live translator for macOS**. It listens to the
+audio your Mac is playing, turns speech into **real-time English captions**
+with an on-device speech AI, and shows them in a floating subtitle bar on top
+of every app. It works in any meeting app, needs no plugin or bot in the
+call, and sends nothing to the cloud.
+
+Use it to follow a **meeting in another language**, to watch foreign-language
+videos with **live translated subtitles**, or for accessibility: deaf and
+hard-of-hearing users get captions for any audio on the Mac.
+
+## Table of contents
+
+- [Features](#features)
+- [Download and install](#download-and-install)
+- [Quick start](#quick-start)
+- [Test it in one minute](#test-it-in-one-minute-no-call-needed)
+- [Supported languages and platforms](#supported-languages-and-platforms)
+- [What gets saved](#what-gets-saved)
+- [Command line](#command-line)
+- [How it works](#how-it-works)
+- [FAQ](#faq)
+- [Known issues](#known-issues)
+- [Related projects](#related-projects)
+- [Contributing](#contributing) · [License](#license)
+
+## Features
+
+- 🧠 **AI speech translation on your Mac.** OpenAI's
+  [Whisper large-v3](https://github.com/openai/whisper) runs locally on
+  Apple Silicon through Apple's [MLX](https://github.com/ml-explore/mlx).
+- 🔒 **Private and offline.** No account, no API key, no subscription. Your
+  audio never leaves your Mac.
+- 💬 **Live captions for any app.** Zoom, Microsoft Teams, Google Meet,
+  Webex, Slack huddles, FaceTime, WhatsApp, Discord, YouTube, podcasts and
+  more.
+- 🎧 **No virtual audio driver.** It captures system audio with Apple's
+  ScreenCaptureKit, so there's no BlackHole or Loopback to install and no
+  sound routing to change.
+- ⚡ **Real time.** A grey draft line updates while someone speaks. About 1–2
+  seconds after they pause, it becomes the final line.
+- 🌍 **Six spoken languages plus auto-detect**, all translated into English.
+- 📝 **Optional recording.** Saves the call audio, a transcript with the
+  original text next to the English, and synced `.srt` subtitles.
+- ☕ **Native menu bar app.** Start, stop, pick the language and toggle
+  recording in one click. You can move the caption bar and resize its text.
+
+<p align="center">
+  <img src="docs/control-window.png" width="380" alt="Arabica control window: choose the spoken language, record the call, start live captions">
   &nbsp;&nbsp;
   <img src="docs/menu.png" width="300" alt="Arabica menu bar menu">
 </p>
 
-## Requirements
-
-- A Mac with **Apple Silicon** (M1 or newer) and **macOS 14.2+**.
-- About **4 GB of free disk** for the speech model, and 16 GB of RAM recommended.
-- [Xcode Command Line Tools](https://developer.apple.com/xcode/resources/)
-  (`xcode-select --install`) and [uv](https://docs.astral.sh/uv/)
-  (`brew install uv`). `ffmpeg` (`brew install ffmpeg`) is needed only for
-  testing with audio files.
-
 ## Download and install
+
+### Option 1: download the app (easiest)
+
+1. **[Download Arabica for Mac](https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip)**
+   (about 20 MB, Apple Silicon).
+2. Unzip it and drag **Arabica.app** to **Applications**.
+3. Open it. Arabica isn't notarized by Apple yet, so the first time macOS
+   says it can't verify the app. Go to **System Settings → Privacy &
+   Security**, scroll down and click **Open Anyway**. You can also run this
+   in Terminal:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Arabica.app
+   ```
+4. Press **Start Captions**. The first start sets up the AI engine for you:
+   Python and its packages (about 1 GB, 1–2 minutes), then the Whisper model
+   (about 3 GB, one time only).
+5. When macOS asks, allow **Screen & System Audio Recording** (Arabica only
+   uses the audio). Then quit and reopen Arabica.
+
+### Option 2: build from source
+
+Requires the [Xcode Command Line Tools](https://developer.apple.com/xcode/resources/)
+(`xcode-select --install`) and [uv](https://docs.astral.sh/uv/) (`brew install uv`).
 
 ```bash
 git clone https://github.com/marcovisibelli/arabica.git
 cd arabica
-./build.sh
+./build.sh          # Python environment, Swift helpers and Arabica.app
 open Arabica.app
 ```
 
-`build.sh` sets up the Python environment, compiles the small Swift helpers,
-and builds **Arabica.app**. You can drag the app to `/Applications`, but keep
-the cloned folder, because the app runs the engine from there.
+`build.sh` signs the app with a local certificate it creates on your Mac,
+so the audio permission survives rebuilds.
 
-The **first start downloads the Whisper model** (about 3 GB, one time only).
+### Option 3: command line only
 
-### Permission (one time)
+```bash
+git clone https://github.com/marcovisibelli/arabica.git && cd arabica
+uv run arabica --from ar        # captions for whatever your Mac is playing
+```
 
-The first time you press **Start Captions**, macOS asks to let Arabica use
-**Screen & System Audio Recording**. Arabica uses only the audio.
+## Quick start
 
-1. Click **Allow**, or turn on **Arabica** in System Settings → Privacy &
-   Security → Screen & System Audio Recording.
-2. Quit Arabica and open it again.
+1. Click the ☕ captions icon in the menu bar, or open Arabica.app to show its window.
+2. Pick the **spoken language**, or **Auto-detect**.
+3. Optionally turn on **Record the call**.
+4. Press **Start Captions** and join your call or play your video.
 
-`build.sh` signs the app with a certificate it creates on your Mac
-(*Arabica Local Signing*), so the permission survives rebuilds.
+Caption bar: **drag** to move · **scroll** to change text size · **double-click** or **×** to close.
 
-## Test it in 1 minute (no call needed)
+## Test it in one minute (no call needed)
 
-macOS can speak Arabic and Italian, so you can test without anyone on the line:
+macOS can speak foreign languages, so you can test without anyone on the line
+(this needs a source checkout and `brew install ffmpeg`):
 
 ```bash
 ./scripts/demo.sh            # captions in the floating bar
 ./scripts/demo.sh --no-ui    # captions in the terminal
 ```
 
-Real output on an M4 (Whisper isn't perfect: the Arabic says "next
-quarter"):
+Real output on a MacBook with an M4 chip:
 
 ```
 ▶ Arabic → English
@@ -98,83 +159,181 @@ I would like to present the results of the third quarter.
 Any questions?
 ```
 
-To test the live path, open Arabica, press **Start Captions** and play any
-Arabic or Italian video on YouTube.
+Whisper isn't perfect: the Arabic actually says "next *quarter*". Or simply
+press **Start Captions** and play a foreign-language YouTube video.
 
-## Use it in a call
+## Supported languages and platforms
 
-1. Click the **captions icon** in the menu bar, or open Arabica.app to show its window.
-2. Choose the **spoken language**: Arabic, Italian or Auto-detect.
-3. Optionally turn on **Record the call**.
-4. Press **Start Captions** and join your call as usual.
+| Spoken language | Captions | CLI flag |
+|---|---|---|
+| Arabic | English | `--from ar` |
+| Italian | English | `--from it` |
+| Spanish | English | `--from es` |
+| Portuguese | English | `--from pt` |
+| Chinese (Mandarin) | English | `--from zh` |
+| Japanese | English | `--from ja` |
+| Auto-detect (any language Whisper knows) | English | `--from auto` |
 
-Caption bar: **drag** to move · **scroll** to change text size · **double-click** or **×** to close.
+| Platform | Status |
+|---|---|
+| macOS 14.2 Sonoma, 15 Sequoia, 26 Tahoe on Apple Silicon (M1–M4) | ✅ supported |
+| Intel Macs | ❌ MLX needs Apple Silicon |
+| Windows / Linux | ❌ not yet. See [Related projects](#related-projects) |
+
+Hardware: 16 GB of RAM recommended. On 8 GB Macs, try the lighter
+`--model mlx-community/whisper-medium-mlx`. The model needs about 4 GB of disk.
+
+## What gets saved
+
+Each session creates a folder: `~/Documents/Arabica/<date_time>/` for the
+downloaded app, or `sessions/<date_time>/` in a source checkout.
+
+| File | When | Contents |
+|---|---|---|
+| `transcript.txt` | always | timestamped English lines, plus the original-language text when recording |
+| `captions.srt` | always | English subtitles |
+| `audio.wav` | with recording on | the call audio (16 kHz mono, about 1.9 MB per minute) |
+
+Open `audio.wav` with `captions.srt` in VLC or IINA to replay the call with subtitles.
 
 > Record only with the consent of the people on the call. Recording laws
 > differ by country.
 
-## What gets saved
-
-Each session creates `sessions/<date_time>/` inside the project folder:
-
-| File | When | Contents |
-|---|---|---|
-| `transcript.txt` | always | English lines with timestamps, plus the original Arabic or Italian text when recording |
-| `captions.srt` | always | English subtitles |
-| `audio.wav` | with recording on | the call audio (16 kHz mono, about 1.9 MB per minute) |
-
-Open `audio.wav` in VLC or IINA with `captions.srt` to replay the call with subtitles.
-
 ## Command line
 
 ```bash
-uv run arabica                      # Arabic → English, system audio, caption bar
-uv run arabica --from it            # Italian → English
-uv run arabica --from auto          # detect Arabic or Italian for each sentence
+uv run arabica --from es            # Spanish → English, live system audio
+uv run arabica --from auto          # detect the language for each sentence
 uv run arabica --record             # also save audio + original text
 uv run arabica --file meeting.mp4   # caption a recording instead of live audio
 uv run arabica --no-ui              # captions in the terminal
 uv run arabica --font-size 32 --lines 3
-uv run arabica --model mlx-community/whisper-medium-mlx   # faster, a bit less accurate
+uv run arabica --model mlx-community/whisper-medium-mlx   # faster, lighter
 ```
 
 ## How it works
 
 ```
-system audio ─► bin/sysaudio         Swift + ScreenCaptureKit → 16 kHz mono PCM
-             ─► segmenter            splits speech on pauses (energy-based)
-             ─► Whisper large-v3     MLX, task = translate (ar / it → en)
-             ─► bin/arabica-overlay  native floating caption bar
-             └► sessions/<date>/     transcript.txt · captions.srt · audio.wav
-Arabica.app — menu bar app (SwiftUI) that starts and stops the engine
+system audio ─► sysaudio            Swift + ScreenCaptureKit → 16 kHz mono PCM
+             ─► segmenter           splits speech on pauses (energy-based detection)
+             ─► Whisper large-v3    AI speech translation on MLX (task = translate → English)
+             ─► arabica-overlay     native floating caption bar
+             └► session folder      transcript.txt · captions.srt · audio.wav
+Arabica.app  — SwiftUI menu bar app that installs, starts and stops the engine
 ```
 
 | Path | What |
 |---|---|
-| `arabica/` | Python engine: audio, segmenter, translator, session recorder |
-| `capture/SystemAudioCapture.swift` | system audio capture helper |
+| `arabica/` | Python engine: audio, segmenter, AI translator, session recorder |
+| `capture/SystemAudioCapture.swift` | system audio capture (ScreenCaptureKit) |
 | `capture/CaptionOverlay.swift` | floating caption bar |
-| `capture/app/` | menu bar app and control window |
-| `assets/logo.svg` | logo and app icon source |
+| `capture/app/` | menu bar app and control window (SwiftUI) |
+| `scripts/` | demo, release packaging, SVG renderer |
 
-## Limits and tips
+## FAQ
 
-- **It hears all system audio.** Mute music and other videos during a call.
-- Arabic accuracy is best with **Modern Standard Arabic**. Strong dialects
-  are harder.
-- **Auto-detect** decides the language once per sentence. If you know the
-  language in advance, pick it for better results.
-- On a Mac with a camera notch and a full menu bar, macOS may hide new menu
-  bar icons. Arabica asks for a spot near the clock, and opening Arabica.app
-  always shows its window. You can also ⌘-drag the icon wherever you like.
-- If Arabica keeps asking for permission although it's switched on, run
-  `tccutil reset ScreenCapture local.arabica.menubar` and allow it again.
+<details>
+<summary><b>How do I get live translated captions for Zoom, Teams or Google Meet on a Mac?</b></summary>
+
+Open Arabica, pick the spoken language and press **Start Captions**, then
+join your meeting. Arabica captions the Mac's audio output, so it works with
+every meeting app, without a plugin or a bot joining the call.
+</details>
+
+<details>
+<summary><b>Is Arabica really free? Does it use the cloud or an API key?</b></summary>
+
+It's free and open source (GPL-2.0). The AI runs entirely on your Mac, with
+no account, no API key and no subscription. Internet is needed only once, to
+download the engine and the model.
+</details>
+
+<details>
+<summary><b>Does it work offline?</b></summary>
+
+Yes. After the first-run download, Arabica works with no internet connection.
+</details>
+
+<details>
+<summary><b>Do I need BlackHole, Loopback or another virtual audio device?</b></summary>
+
+No. Arabica uses Apple's ScreenCaptureKit to capture system audio directly.
+You keep hearing the call normally through your speakers or headphones.
+</details>
+
+<details>
+<summary><b>Which AI model does it use? How accurate is it?</b></summary>
+
+OpenAI Whisper large-v3, run with MLX on the Apple Silicon GPU. It works best
+on clear speech. Strong regional dialects, overlapping speakers and noisy
+audio reduce accuracy, and translations can contain mistakes (see the demo
+above).
+</details>
+
+<details>
+<summary><b>Can it translate into languages other than English?</b></summary>
+
+Not yet. Whisper's built-in translation outputs English. Other target
+languages are on the roadmap. Contributions are welcome.
+</details>
+
+<details>
+<summary><b>Can I record the meeting and get a transcript?</b></summary>
+
+Yes. Turn on **Record the call** to save the audio, a transcript with both the
+original text and the English, and an `.srt` subtitle file.
+</details>
+
+<details>
+<summary><b>macOS keeps saying Arabica needs permission, but it's already enabled.</b></summary>
+
+The permission belongs to an older copy of the app. Run
+`tccutil reset ScreenCapture io.github.marcovisibelli.arabica` (or
+`local.arabica.menubar` for source builds), then allow it again and reopen Arabica.
+</details>
+
+## Known issues
+
+- **It hears all system audio.** Mute music and notifications during a call.
+- Captions appear after a short pause. Long monologues with no pauses are cut
+  every 12 seconds.
+- **Auto-detect** decides the language once per sentence. Choosing the language
+  explicitly is more reliable.
+- On a Mac with a camera notch and a crowded menu bar, macOS can hide new
+  menu bar icons. Arabica asks for a spot near the clock, and opening the app
+  always shows its window.
+- The downloadable app isn't notarized yet, so you'll see the Gatekeeper
+  "Open Anyway" step on first launch.
 - Logs: `~/Library/Logs/Arabica.log`.
+
+## Related projects
+
+Arabica builds on [OpenAI Whisper](https://github.com/openai/whisper),
+[MLX](https://github.com/ml-explore/mlx) and
+[mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper),
+and uses [uv](https://github.com/astral-sh/uv) to set up the engine.
+
+Other open-source live caption and translation tools worth a look:
+[Buzz](https://github.com/chidiwilliams/buzz) (Whisper transcription app),
+[LocalVocal](https://github.com/locaal-ai/obs-localvocal) (live captions for OBS),
+[whispering](https://github.com/Sharrnah/whispering) (live speech translation),
+[LiveTranslate](https://github.com/TheDeathDragon/LiveTranslate) (Windows).
+
+## Contributing
+
+Issues and pull requests are welcome, especially new languages, other caption
+languages, Intel or Windows ports, and translations of this README. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+If Arabica helps you follow a meeting, **please ⭐ star the repo**. It helps
+other people find it.
 
 ## License
 
 Arabica is free software, released under the
 [GNU General Public License v2.0](LICENSE).
+Whisper model weights © OpenAI (MIT). The downloadable app bundles
+[uv](https://github.com/astral-sh/uv) (MIT / Apache-2.0).
 
-Whisper model weights are © OpenAI (MIT license) and are downloaded from
-Hugging Face on first use.
+<sub>Keywords: live captions mac, real-time translation mac, live subtitles zoom, teams live translation, google meet translated captions, AI meeting translator, offline speech translation, whisper mac app, apple silicon transcription, arabic to english live translation, spanish to english live translation, chinese to english subtitles, japanese to english live captions, accessibility captions for deaf and hard of hearing.</sub>

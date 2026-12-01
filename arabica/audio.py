@@ -7,24 +7,20 @@ from __future__ import annotations
 
 import subprocess
 import time
-from pathlib import Path
 from typing import Iterator
 
 import numpy as np
 
 SR = 16_000
 BLOCK = 1_600  # 100 ms
-ROOT = Path(__file__).resolve().parent.parent
 
 
 def system_audio() -> Iterator[np.ndarray]:
     """Everything the Mac is playing, via the ScreenCaptureKit helper."""
-    helper = ROOT / "bin" / "sysaudio"
-    src = ROOT / "capture" / "SystemAudioCapture.swift"
-    if not helper.exists() or helper.stat().st_mtime < src.stat().st_mtime:
-        print("Building capture helper…")
-        subprocess.run(["swiftc", "-O", "-o", str(helper), str(src)], check=True)
-    proc = subprocess.Popen([str(helper)], stdout=subprocess.PIPE)
+    from .paths import helper
+
+    proc = subprocess.Popen([str(helper("sysaudio", "SystemAudioCapture.swift"))],
+                            stdout=subprocess.PIPE)
     try:
         yield from _read_pcm(proc)
     finally:

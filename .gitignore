@@ -12,3 +12,5 @@ __pycache__/
 *.aiff
 
 .DS_Store
+/dist/
+/LAUNCH_PLAN.md

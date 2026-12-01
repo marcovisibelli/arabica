@@ -1,4 +1,5 @@
-"""Speech (Arabic, Italian, or auto-detected) -> English, locally with Whisper on MLX."""
+"""Speech (Arabic, Italian, Spanish, Portuguese, Chinese, Japanese, or auto-detected)
+-> English, locally with Whisper on MLX."""
 
 from __future__ import annotations
 
@@ -8,13 +9,23 @@ import numpy as np
 
 DEFAULT_MODEL = "mlx-community/whisper-large-v3-mlx"
 
-LANGUAGES = {"ar": "Arabic", "it": "Italian", "auto": "Arabic / Italian"}
+LANGUAGES = {
+    "ar": "Arabic",
+    "it": "Italian",
+    "es": "Spanish",
+    "pt": "Portuguese",
+    "zh": "Chinese",
+    "ja": "Japanese",
+    "auto": "Auto-detect",  # Whisper language detection; keep last
+}
 
 # Things Whisper likes to "hear" in silence / music / noise.
 _HALLUCINATIONS = re.compile(
     r"^(thank(s| you)( very much)?( for watching| for listening)?|"
     r"please subscribe.*|subscribe.*|you|bye\.?|"
-    r"translated by.*|subtitles by.*|sottotitoli.*|music|\[.*\]|\(.*\)|\.+)[.!]*$",
+    r"translated by.*|subtitles by.*|subtitled by.*|sottotitoli.*|subt[ií]tulos (por|realizados por).*|"
+    r"legendas (por|pela).*|.*\bamara\.org( community)?|字幕.*|ご視聴ありがとうございました|"
+    r"music|\[.*\]|\(.*\)|\.+)[.!。]*$",
     re.IGNORECASE,
 )
 

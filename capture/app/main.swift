@@ -9,25 +9,28 @@ import ServiceManagement
 import SwiftUI
 
 enum Lang: String, CaseIterable {
-    case ar, it, auto
+    case ar, it, es, pt, zh, ja, auto
     var title: String {
         switch self {
-        case .ar: return "Arabic"
-        case .it: return "Italian"
-        case .auto: return "Auto-detect (Arabic / Italian)"
+        case .auto: return "Auto-detect"
+        default: return short
         }
     }
     var short: String {
         switch self {
         case .ar: return "Arabic"
         case .it: return "Italian"
-        case .auto: return "Arabic / Italian"
+        case .es: return "Spanish"
+        case .pt: return "Portuguese"
+        case .zh: return "Chinese"
+        case .ja: return "Japanese"
+        case .auto: return "Any language"
         }
     }
 }
 
 enum EngineState: Equatable {
-    case idle, loading, live, failed(String)
+    case idle, installing, loading, live, failed(String)
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -39,13 +42,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var lastSession: URL?
     var logHandle: FileHandle?
 
-    lazy var root: URL = {
-        if let p = Bundle.main.object(forInfoDictionaryKey: "ArabicaProjectRoot") as? String {
-            return URL(fileURLWithPath: p)
-        }
-        return Bundle.main.bundleURL.deletingLastPathComponent()
+    // Built by ./build.sh from a checkout: Info.plist names the project folder and
+    // the engine runs from there. Released build (scripts/release.sh): the engine,
+    // helpers and uv are inside the app, and Python is installed on first start.
+    lazy var devRoot: URL? = {
+        guard let p = Bundle.main.object(forInfoDictionaryKey: "ArabicaProjectRoot") as? String
+        else { return nil }
+        return URL(fileURLWithPath: p)
     }()
-    var sessionsDir: URL { root.appendingPathComponent("sessions") }
+    var res: URL { Bundle.main.resourceURL! }
+    lazy var support: URL = {
+        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Arabica")
+        try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
+        return u
+    }()
+    var venv: URL { support.appendingPathComponent("venv") }
+    var sessionsDir: URL {
+        if let devRoot { return devRoot.appendingPathComponent("sessions") }
+        return FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Arabica")
+    }
+    var installer: Process?
 
     var lang: Lang {
         get { Lang(rawValue: defaults.string(forKey: "lang") ?? "") ?? .ar }
@@ -86,6 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ n: Notification) {
+        installer?.terminate()
         stopEngine(wait: true)
     }
 
@@ -154,7 +173,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         status.isEnabled = false
         menu.addItem(status)
 
-        let running = state == .loading || state == .live
+        let running = state == .installing || state == .loading || state == .live
         let toggle = NSMenuItem(title: running ? "Stop Captions" : "Start Captions",
                                 action: #selector(toggleEngine), keyEquivalent: "s")
         toggle.target = self
@@ -216,7 +235,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func statusText() -> String {
         switch state {
         case .idle: return "Arabica — stopped"
-        case .loading: return "Starting… (loading model)"
+        case .installing: return "First-run setup… (installing Python engine)"
+        case .loading: return "Starting… (first run downloads the 3 GB model)"
         case .live: return record ? "● Live & recording — \(lang.short) → English"
                                   : "Live — \(lang.short) → English"
         case .failed(let why): return "⚠︎ \(why)"
@@ -225,13 +245,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func refresh() {
         guard let button = statusItem?.button else { return }
-        let running = state == .loading || state == .live
+        let running = state == .installing || state == .loading || state == .live
         let name = running ? "captions.bubble.fill" : "captions.bubble"
         let img = NSImage(systemSymbolName: name, accessibilityDescription: "Arabica")
         img?.isTemplate = true
         button.image = img
         button.contentTintColor = (state == .live && record) ? .systemRed : nil
-        button.appearsDisabled = state == .loading
+        button.appearsDisabled = state == .loading || state == .installing
         button.toolTip = statusText()
 
         model.lang = lang
@@ -243,6 +263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: actions
 
     @objc func toggleEngine() {
+        if let i = installer { i.terminate(); return }
         if engine != nil { stopEngine() } else { startEngine() }
     }
 
@@ -303,32 +324,109 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         startEngine()
     }
 
-    func startEngine() {
-        let exe = root.appendingPathComponent(".venv/bin/arabica")
-        guard FileManager.default.isExecutableFile(atPath: exe.path) else {
-            state = .failed("Engine not installed")
-            alert("Arabica engine not found",
-                  "Expected \(exe.path).\nRun ./build.sh in \(root.path) first.")
-            return
+    /// Released app: is the Python environment installed and matching this build?
+    var engineInstalled: Bool {
+        let stamp = support.appendingPathComponent("installed.lock")
+        let lock = res.appendingPathComponent("engine/uv.lock")
+        return FileManager.default.isExecutableFile(atPath: venv.appendingPathComponent("bin/python").path)
+            && FileManager.default.contentsEqual(atPath: stamp.path, andPath: lock.path)
+    }
+
+    /// First start of the released app: `uv sync` the locked dependencies (and a
+    /// Python 3.12 if needed) into ~/Library/Application Support/Arabica/venv.
+    func installEngine() {
+        let fm = FileManager.default
+        let spec = support.appendingPathComponent("spec")
+        try? fm.removeItem(at: spec)
+        try? fm.createDirectory(at: spec, withIntermediateDirectories: true)
+        for f in ["pyproject.toml", "uv.lock"] {
+            try? fm.copyItem(at: res.appendingPathComponent("engine/\(f)"), to: spec.appendingPathComponent(f))
         }
+        let p = Process()
+        p.executableURL = res.appendingPathComponent("bin/uv")
+        p.arguments = ["sync", "--frozen", "--no-install-project", "--python", "3.12", "--quiet"]
+        p.currentDirectoryURL = spec
+        var env = ProcessInfo.processInfo.environment
+        env["UV_PROJECT_ENVIRONMENT"] = venv.path
+        env["UV_PYTHON_PREFERENCE"] = "managed"
+        p.environment = env
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = pipe
+        openLog("uv sync (first-run setup)")
+        pipe.fileHandleForReading.readabilityHandler = { [weak self] h in
+            let d = h.availableData
+            if !d.isEmpty { self?.logHandle?.write(d) }
+        }
+        p.terminationHandler = { [weak self] proc in
+            pipe.fileHandleForReading.readabilityHandler = nil
+            DispatchQueue.main.async {
+                guard let self, proc === self.installer else { return }
+                self.installer = nil
+                if proc.terminationStatus == 0 {
+                    try? fm.removeItem(at: self.support.appendingPathComponent("installed.lock"))
+                    try? fm.copyItem(at: self.res.appendingPathComponent("engine/uv.lock"),
+                                     to: self.support.appendingPathComponent("installed.lock"))
+                    self.startEngine()
+                } else if proc.terminationReason == .uncaughtSignal {
+                    self.state = .idle
+                } else {
+                    self.state = .failed("First-run setup failed — check your internet, then Show Log")
+                }
+            }
+        }
+        do {
+            try p.run()
+            installer = p
+            state = .installing
+        } catch {
+            state = .failed("Couldn't run setup: \(error.localizedDescription)")
+        }
+    }
+
+    func openLog(_ what: String) {
+        if !FileManager.default.fileExists(atPath: logURL.path) {
+            FileManager.default.createFile(atPath: logURL.path, contents: nil)
+        }
+        logHandle = try? FileHandle(forWritingTo: logURL)
+        logHandle?.seekToEndOfFile()
+        logHandle?.write("=== \(Date()) \(what)\n".data(using: .utf8)!)
+    }
+
+    func startEngine() {
         var args = ["--from", lang.rawValue]
         if record { args.append("--record") }
-
-        let p = Process()
-        p.executableURL = exe
-        p.arguments = args
-        p.currentDirectoryURL = root
         var env = ProcessInfo.processInfo.environment
         env["PYTHONUNBUFFERED"] = "1"
         env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + (env["PATH"] ?? "")
+
+        let p = Process()
+        if let devRoot {
+            let exe = devRoot.appendingPathComponent(".venv/bin/arabica")
+            guard FileManager.default.isExecutableFile(atPath: exe.path) else {
+                state = .failed("Engine not installed")
+                alert("Arabica engine not found",
+                      "Expected \(exe.path).\nRun ./build.sh in \(devRoot.path) first.")
+                return
+            }
+            p.executableURL = exe
+            p.arguments = args
+            p.currentDirectoryURL = devRoot
+        } else {
+            guard engineInstalled else { installEngine(); return }
+            p.executableURL = venv.appendingPathComponent("bin/python")
+            p.arguments = ["-m", "arabica.app"] + args
+            p.currentDirectoryURL = support
+            env["PYTHONPATH"] = res.appendingPathComponent("engine").path
+            env["ARABICA_BIN"] = res.appendingPathComponent("bin").path
+            env["ARABICA_SESSIONS"] = sessionsDir.path
+        }
         p.environment = env
 
         let pipe = Pipe()
         p.standardOutput = pipe
         p.standardError = pipe
-        FileManager.default.createFile(atPath: logURL.path, contents: nil)
-        logHandle = try? FileHandle(forWritingTo: logURL)
-        logHandle?.write("=== \(Date()) arabica \(args.joined(separator: " "))\n".data(using: .utf8)!)
+        openLog("arabica \(args.joined(separator: " "))")
 
         var buffer = ""
         pipe.fileHandleForReading.readabilityHandler = { [weak self] h in

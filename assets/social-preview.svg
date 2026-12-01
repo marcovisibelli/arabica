@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a160b"/><stop offset="1" stop-color="#4a2814"/>
+    </linearGradient>
+    <radialGradient id="bean" cx="38%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#b8754a"/><stop offset="0.55" stop-color="#7a4425"/><stop offset="1" stop-color="#3b1f0f"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g transform="translate(1110 205) rotate(-30) scale(0.78)">
+    <ellipse cx="0" cy="0" rx="132" ry="186" fill="url(#bean)"/>
+    <path d="M0 -174 C -30 -126, 30 -96, 0 -56 C -26 -24, 44 -6, 0 34 C -42 72, 34 94, 0 174" fill="none" stroke="#f7ecdd" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <text x="80" y="170" font-family="Helvetica Neue, Helvetica, Arial" font-size="96" font-weight="700" fill="#f7ecdd">Arabica</text>
+  <text x="84" y="236" font-family="Helvetica Neue, Helvetica, Arial" font-size="40" fill="#e3c9a6">Free AI live captions &amp; translation for Mac</text>
+  <text x="84" y="292" font-family="Helvetica Neue, Helvetica, Arial" font-size="28" fill="#c9a882">Zoom · Teams · Meet · YouTube — 100% on-device, open source</text>
+  <rect x="80" y="400" width="1120" height="150" rx="24" fill="#0f0f0f" opacity="0.92"/>
+  <text x="112" y="440" font-family="Helvetica Neue, Helvetica, Arial" font-size="18" font-weight="700" fill="#d9b384" letter-spacing="2">ARABIC · SPANISH · CHINESE · JAPANESE → ENGLISH</text>
+  <text x="640" y="490" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial" font-size="34" font-weight="600" fill="#ffffff">Good morning everyone. Thank you for joining this meeting.</text>
+  <text x="640" y="532" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial" font-size="30" font-style="italic" fill="#9a9a9a">Today we will discuss the project plan…</text>
+</svg>

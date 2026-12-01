@@ -16,10 +16,12 @@ final class Model: ObservableObject {
     var onOpenLast: () -> Void = {}
     var onPermissions: () -> Void = {}
 
-    var running: Bool { state == .loading || state == .live }
+    var running: Bool { state == .installing || state == .loading || state == .live }
+    var busy: Bool { state == .installing || state == .loading }
 }
 
 let coffee = Color(red: 0.42, green: 0.23, blue: 0.12)
+let coffeeLight = Color(red: 0.80, green: 0.60, blue: 0.40)
 
 struct StatusPill: View {
     let state: EngineState
@@ -29,6 +31,7 @@ struct StatusPill: View {
         let (text, color): (String, Color) = {
             switch state {
             case .idle: return ("Stopped", .gray)
+            case .installing: return ("Setting up…", .orange)
             case .loading: return ("Starting…", .orange)
             case .live: return record ? ("Live · REC", .red) : ("Live", .green)
             case .failed: return ("Needs attention", .red)
@@ -71,13 +74,32 @@ struct ControlView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("SPOKEN LANGUAGE")
                     .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
-                Picker("Spoken language", selection: Binding(get: { m.lang }, set: { m.onLang($0) })) {
-                    Text("Arabic").tag(Lang.ar)
-                    Text("Italian").tag(Lang.it)
-                    Text("Auto-detect").tag(Lang.auto)
+                Menu {
+                    ForEach(Lang.allCases, id: \.self) { l in
+                        if l == .auto { Divider() }
+                        Button { m.onLang(l) } label: {
+                            if l == m.lang { Label(l.title, systemImage: "checkmark") } else { Text(l.title) }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: m.lang == .auto ? "sparkles" : "globe")
+                            .foregroundStyle(coffeeLight)
+                        Text(m.lang.title).font(.system(size: 14, weight: .medium))
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 12).padding(.vertical, 9)
+                    .frame(maxWidth: .infinity)
+                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.07)))
+                    .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.primary.opacity(0.10)))
+                    .contentShape(Rectangle())
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
+                .frame(maxWidth: .infinity)
                 HStack(spacing: 6) {
                     Image(systemName: "captions.bubble")
                     Text("Captions appear in **English**")
@@ -118,20 +140,25 @@ struct ControlView: View {
             // Start / Stop
             Button(action: m.onToggle) {
                 HStack(spacing: 8) {
-                    if m.state == .loading {
+                    if m.busy {
                         ProgressView().controlSize(.small)
                     } else {
                         Image(systemName: m.running ? "stop.fill" : "play.fill")
                     }
-                    Text(m.state == .loading ? "Loading model…" : m.running ? "Stop Captions" : "Start Captions")
+                    Text(m.state == .installing ? "First-run setup… (click to cancel)"
+                         : m.state == .loading ? "Loading model…"
+                         : m.running ? "Stop Captions" : "Start Captions")
                         .font(.system(size: 14, weight: .semibold))
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(m.running ? .red : coffee)
-            .controlSize(.large)
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 12)
+                .fill(m.running ? Color.red.opacity(0.85) : coffee))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
             .keyboardShortcut(.defaultAction)
 
             // Footer
