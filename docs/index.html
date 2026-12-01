@@ -23,6 +23,7 @@
  "downloadUrl":"https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip",
  "codeRepository":"https://github.com/marcovisibelli/arabica","image":"https://marcovisibelli.github.io/arabica/logo.png"}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Arabica free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Arabica is free and open source (GPL-2.0), with no account, API key or subscription."}}, {"@type": "Question", "name": "Does Arabica work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first-run download of the AI model, speech recognition and translation run entirely on your Mac."}}, {"@type": "Question", "name": "Which apps does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any app that plays audio on your Mac: Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, WhatsApp, YouTube and more. No plugin or bot is needed."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese and Japanese are in the menu; the rest work through auto-detect."}}, {"@type": "Question", "name": "Do I need BlackHole or a virtual audio driver?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arabica captures system audio with Apple's ScreenCaptureKit."}}]}</script>
 <style>
 :root{--bg:#faf5ee;--fg:#2a160b;--muted:#7a5a40;--card:#fff;--accent:#6b3a1f;--line:#ead9c3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b110b;--fg:#f7ecdd;--muted:#c9a882;--card:#26180f;--accent:#c98b5a;--line:#3a2618}}
@@ -40,6 +41,8 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 12px}
 .card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
 h2{margin-top:48px}ol{padding-left:22px}code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
 .shots{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:24px 0}.shots img{max-width:100%;height:auto;border-radius:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:600;cursor:pointer}
+.uses{display:flex;flex-wrap:wrap;gap:8px}.uses a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;text-decoration:none;color:var(--fg);font-size:15px}
 footer{margin-top:56px;text-align:center;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 </style>
 </head>
@@ -80,6 +83,23 @@ footer{margin-top:56px;text-align:center;color:var(--muted);font-size:14px}foote
 
 <h2>Read in your language</h2>
 <p><a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.it.md">🇮🇹 Italiano</a> · <a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.es.md">🇪🇸 Español</a> · <a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.pt.md">🇵🇹 Português</a> · <a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.ar.md">🇸🇦 العربية</a> · <a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.zh.md">🇨🇳 中文</a> · <a href="https://github.com/marcovisibelli/arabica/blob/main/docs/i18n/README.ja.md">🇯🇵 日本語</a></p>
+
+<h2>Use it with</h2>
+<div class="uses">
+  <a href="zoom-live-translation-mac.html">Zoom live translation</a>
+  <a href="microsoft-teams-live-translation-mac.html">Microsoft Teams live translation</a>
+  <a href="google-meet-live-translation-mac.html">Google Meet translated captions</a>
+  <a href="youtube-translated-subtitles-mac.html">YouTube &amp; video subtitles</a>
+  <a href="arabic-to-english-live-translation.html">Arabic → English live translation</a>
+  <a href="accessibility-live-captions-mac.html">Captions for deaf &amp; hard of hearing</a>
+</div>
+
+<h2>FAQ</h2>
+<details><summary>Is Arabica free?</summary><p>Yes. Arabica is free and open source (GPL-2.0), with no account, API key or subscription.</p></details>
+<details><summary>Does Arabica work offline?</summary><p>Yes. After the first-run download of the AI model, speech recognition and translation run entirely on your Mac.</p></details>
+<details><summary>Which apps does it work with?</summary><p>Any app that plays audio on your Mac: Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, WhatsApp, YouTube and more. No plugin or bot is needed.</p></details>
+<details><summary>Which languages are supported?</summary><p>99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese and Japanese are in the menu; the rest work through auto-detect.</p></details>
+<details><summary>Do I need BlackHole or a virtual audio driver?</summary><p>No. Arabica captures system audio with Apple's ScreenCaptureKit.</p></details>
 
 <footer>
   Arabica is free software under the GPL-2.0 license · <a href="https://github.com/marcovisibelli/arabica">github.com/marcovisibelli/arabica</a>

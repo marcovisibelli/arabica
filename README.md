@@ -81,6 +81,13 @@ hard-of-hearing users get captions for any audio on the Mac.
 - ☕ **Native menu bar app.** Start, stop, pick the language and toggle
   recording in one click. You can move the caption bar and resize its text.
 
+**Popular uses:** [live translation for Zoom](https://marcovisibelli.github.io/arabica/zoom-live-translation-mac.html) ·
+[Microsoft Teams](https://marcovisibelli.github.io/arabica/microsoft-teams-live-translation-mac.html) ·
+[Google Meet](https://marcovisibelli.github.io/arabica/google-meet-live-translation-mac.html) ·
+[YouTube & video subtitles](https://marcovisibelli.github.io/arabica/youtube-translated-subtitles-mac.html) ·
+[Arabic → English](https://marcovisibelli.github.io/arabica/arabic-to-english-live-translation.html) ·
+[accessibility captions](https://marcovisibelli.github.io/arabica/accessibility-live-captions-mac.html)
+
 <p align="center">
   <img src="docs/control-window.png" width="380" alt="Arabica control window: choose the spoken language, record the call, start live captions">
   &nbsp;&nbsp;
