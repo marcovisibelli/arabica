@@ -2,7 +2,7 @@
 
 <h1 align="center">Arabica：免费的 Mac AI 实时字幕与同声翻译</h1>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.it.md">Italiano</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.ar.md">العربية</a> · <b>中文</b> · <a href="README.ja.md">日本語</a></p>
+<p align="center"><a href="../../README.md">🇬🇧 English</a> · <a href="README.it.md">🇮🇹 Italiano</a> · <a href="README.es.md">🇪🇸 Español</a> · <a href="README.pt.md">🇵🇹 Português</a> · <a href="README.ar.md">🇸🇦 العربية</a> · <b>🇨🇳 中文</b> · <a href="README.ja.md">🇯🇵 日本語</a></p>
 
 <p align="center"><a href="https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Arabica%20for%20Mac-6b3a1f?style=for-the-badge&logo=apple&logoColor=white" alt="下载 Arabica for Mac"></a></p>
 

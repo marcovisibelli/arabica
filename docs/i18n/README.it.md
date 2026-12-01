@@ -2,7 +2,7 @@
 
 <h1 align="center">Arabica: sottotitoli live con AI e traduzione in tempo reale per Mac</h1>
 
-<p align="center"><a href="../../README.md">English</a> · <b>Italiano</b> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a></p>
+<p align="center"><a href="../../README.md">🇬🇧 English</a> · <b>🇮🇹 Italiano</b> · <a href="README.es.md">🇪🇸 Español</a> · <a href="README.pt.md">🇵🇹 Português</a> · <a href="README.ar.md">🇸🇦 العربية</a> · <a href="README.zh.md">🇨🇳 中文</a> · <a href="README.ja.md">🇯🇵 日本語</a></p>
 
 <p align="center"><a href="https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip"><img src="https://img.shields.io/badge/Scarica-Arabica%20per%20Mac-6b3a1f?style=for-the-badge&logo=apple&logoColor=white" alt="Scarica Arabica per Mac"></a></p>
 

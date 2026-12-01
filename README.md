@@ -6,12 +6,12 @@
 
 <p align="center">
   <b>Live English subtitles for any call, meeting or video on your Mac: Zoom, Microsoft Teams, Google Meet, FaceTime, WhatsApp, YouTube and more.</b><br>
-  Arabic · Italian · Spanish · Portuguese · Chinese · Japanese, and 90+ more languages → English.<br>
+  🇸🇦 Arabic · 🇮🇹 Italian · 🇪🇸 Spanish · 🇵🇹 Portuguese · 🇨🇳 Chinese · 🇯🇵 Japanese, and 🌍 90+ more languages → 🇬🇧 English.<br>
   On-device AI (OpenAI Whisper on Apple Silicon). Free, open source, offline and private.
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.zh.md">中文</a> · <a href="docs/i18n/README.ja.md">日本語</a>
+  <b>🇬🇧 English</b> · <a href="docs/i18n/README.it.md">🇮🇹 Italiano</a> · <a href="docs/i18n/README.es.md">🇪🇸 Español</a> · <a href="docs/i18n/README.pt.md">🇵🇹 Português</a> · <a href="docs/i18n/README.ar.md">🇸🇦 العربية</a> · <a href="docs/i18n/README.zh.md">🇨🇳 中文</a> · <a href="docs/i18n/README.ja.md">🇯🇵 日本語</a>
 </p>
 
 <p align="center">
@@ -173,13 +173,13 @@ OpenAI Whisper supports.
 
 | Spoken language | Captions | CLI flag |
 |---|---|---|
-| Arabic | English | `--from ar` |
-| Italian | English | `--from it` |
-| Spanish | English | `--from es` |
-| Portuguese | English | `--from pt` |
-| Chinese (Mandarin) | English | `--from zh` |
-| Japanese | English | `--from ja` |
-| Auto-detect: any language below | English | `--from auto` |
+| 🇸🇦 🇪🇬 🇦🇪 Arabic | 🇬🇧 English | `--from ar` |
+| 🇮🇹 Italian | 🇬🇧 English | `--from it` |
+| 🇪🇸 🇲🇽 🇦🇷 Spanish | 🇬🇧 English | `--from es` |
+| 🇵🇹 🇧🇷 Portuguese | 🇬🇧 English | `--from pt` |
+| 🇨🇳 🇹🇼 🇸🇬 Chinese (Mandarin) | 🇬🇧 English | `--from zh` |
+| 🇯🇵 Japanese | 🇬🇧 English | `--from ja` |
+| 🌐 Auto-detect: any language below | 🇬🇧 English | `--from auto` |
 
 **All other languages:** choose **Auto-detect** in the app, or pass the
 language code on the command line. For example, `uv run arabica --from de`
@@ -190,34 +190,36 @@ captions German, and `--from ko` captions Korean.
 
 | Language | Code | Language | Code | Language | Code | Language | Code |
 |---|---|---|---|---|---|---|---|
-| Afrikaans | `af` | French | `fr` | Lithuanian | `lt` | Sindhi | `sd` |
-| Albanian | `sq` | Galician | `gl` | Luxembourgish | `lb` | Sinhala | `si` |
-| Amharic | `am` | Georgian | `ka` | Macedonian | `mk` | Slovak | `sk` |
-| Arabic | `ar` | German | `de` | Malagasy | `mg` | Slovenian | `sl` |
-| Armenian | `hy` | Greek | `el` | Malay | `ms` | Somali | `so` |
-| Assamese | `as` | Gujarati | `gu` | Malayalam | `ml` | Spanish | `es` |
-| Azerbaijani | `az` | Haitian Creole | `ht` | Maltese | `mt` | Sundanese | `su` |
-| Bashkir | `ba` | Hausa | `ha` | Maori | `mi` | Swahili | `sw` |
-| Basque | `eu` | Hawaiian | `haw` | Marathi | `mr` | Swedish | `sv` |
-| Belarusian | `be` | Hebrew | `he` | Mongolian | `mn` | Tagalog | `tl` |
-| Bengali | `bn` | Hindi | `hi` | Myanmar | `my` | Tajik | `tg` |
-| Bosnian | `bs` | Hungarian | `hu` | Nepali | `ne` | Tamil | `ta` |
-| Breton | `br` | Icelandic | `is` | Norwegian | `no` | Tatar | `tt` |
-| Bulgarian | `bg` | Indonesian | `id` | Nynorsk | `nn` | Telugu | `te` |
-| Cantonese | `yue` | Italian | `it` | Occitan | `oc` | Thai | `th` |
-| Catalan | `ca` | Japanese | `ja` | Pashto | `ps` | Tibetan | `bo` |
-| Chinese | `zh` | Javanese | `jw` | Persian | `fa` | Turkish | `tr` |
-| Croatian | `hr` | Kannada | `kn` | Polish | `pl` | Turkmen | `tk` |
-| Czech | `cs` | Kazakh | `kk` | Portuguese | `pt` | Ukrainian | `uk` |
-| Danish | `da` | Khmer | `km` | Punjabi | `pa` | Urdu | `ur` |
-| Dutch | `nl` | Korean | `ko` | Romanian | `ro` | Uzbek | `uz` |
-| English | `en` | Lao | `lo` | Russian | `ru` | Vietnamese | `vi` |
-| Estonian | `et` | Latin | `la` | Sanskrit | `sa` | Welsh | `cy` |
-| Faroese | `fo` | Latvian | `lv` | Serbian | `sr` | Yiddish | `yi` |
-| Finnish | `fi` | Lingala | `ln` | Shona | `sn` | Yoruba | `yo` |
+| 🇿🇦 Afrikaans | `af` | 🇫🇮 Finnish | `fi` | 🇨🇩 Lingala | `ln` | 🇵🇰 Sindhi | `sd` |
+| 🇦🇱 Albanian | `sq` | 🇫🇷 French | `fr` | 🇱🇹 Lithuanian | `lt` | 🇱🇰 Sinhala | `si` |
+| 🇪🇹 Amharic | `am` | 🇪🇸 Galician | `gl` | 🇱🇺 Luxembourgish | `lb` | 🇸🇰 Slovak | `sk` |
+| 🇸🇦 Arabic | `ar` | 🇬🇪 Georgian | `ka` | 🇲🇰 Macedonian | `mk` | 🇸🇮 Slovenian | `sl` |
+| 🇦🇲 Armenian | `hy` | 🇩🇪 German | `de` | 🇲🇬 Malagasy | `mg` | 🇸🇴 Somali | `so` |
+| 🇮🇳 Assamese | `as` | 🇬🇷 Greek | `el` | 🇲🇾 Malay | `ms` | 🇪🇸 Spanish | `es` |
+| 🇦🇿 Azerbaijani | `az` | 🇮🇳 Gujarati | `gu` | 🇮🇳 Malayalam | `ml` | 🇮🇩 Sundanese | `su` |
+| 🇷🇺 Bashkir | `ba` | 🇭🇹 Haitian Creole | `ht` | 🇲🇹 Maltese | `mt` | 🇹🇿 Swahili | `sw` |
+| 🇪🇸 Basque | `eu` | 🇳🇬 Hausa | `ha` | 🇳🇿 Maori | `mi` | 🇸🇪 Swedish | `sv` |
+| 🇧🇾 Belarusian | `be` | 🇺🇸 Hawaiian | `haw` | 🇮🇳 Marathi | `mr` | 🇵🇭 Tagalog | `tl` |
+| 🇧🇩 Bengali | `bn` | 🇮🇱 Hebrew | `he` | 🇲🇳 Mongolian | `mn` | 🇹🇯 Tajik | `tg` |
+| 🇧🇦 Bosnian | `bs` | 🇮🇳 Hindi | `hi` | 🇳🇵 Nepali | `ne` | 🇮🇳 Tamil | `ta` |
+| 🇫🇷 Breton | `br` | 🇭🇺 Hungarian | `hu` | 🇳🇴 Norwegian | `no` | 🇷🇺 Tatar | `tt` |
+| 🇧🇬 Bulgarian | `bg` | 🇮🇸 Icelandic | `is` | 🇳🇴 Norwegian Nynorsk | `nn` | 🇮🇳 Telugu | `te` |
+| 🇲🇲 Burmese | `my` | 🇮🇩 Indonesian | `id` | 🇫🇷 Occitan | `oc` | 🇹🇭 Thai | `th` |
+| 🇭🇰 Cantonese | `yue` | 🇮🇹 Italian | `it` | 🇦🇫 Pashto | `ps` | 🌐 Tibetan | `bo` |
+| 🇦🇩 Catalan | `ca` | 🇯🇵 Japanese | `ja` | 🇮🇷 Persian | `fa` | 🇹🇷 Turkish | `tr` |
+| 🇨🇳 Chinese | `zh` | 🇮🇩 Javanese | `jw` | 🇵🇱 Polish | `pl` | 🇹🇲 Turkmen | `tk` |
+| 🇭🇷 Croatian | `hr` | 🇮🇳 Kannada | `kn` | 🇵🇹 Portuguese | `pt` | 🇺🇦 Ukrainian | `uk` |
+| 🇨🇿 Czech | `cs` | 🇰🇿 Kazakh | `kk` | 🇮🇳 Punjabi | `pa` | 🇵🇰 Urdu | `ur` |
+| 🇩🇰 Danish | `da` | 🇰🇭 Khmer | `km` | 🇷🇴 Romanian | `ro` | 🇺🇿 Uzbek | `uz` |
+| 🇳🇱 Dutch | `nl` | 🇰🇷 Korean | `ko` | 🇷🇺 Russian | `ru` | 🇻🇳 Vietnamese | `vi` |
+| 🇬🇧 English | `en` | 🇱🇦 Lao | `lo` | 🌐 Sanskrit | `sa` | 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Welsh | `cy` |
+| 🇪🇪 Estonian | `et` | 🌐 Latin | `la` | 🇷🇸 Serbian | `sr` | 🌐 Yiddish | `yi` |
+| 🇫🇴 Faroese | `fo` | 🇱🇻 Latvian | `lv` | 🇿🇼 Shona | `sn` | 🇳🇬 Yoruba | `yo` |
 
 `en` (English) is transcribed rather than translated, so you get English
-captions of English speech.
+captions of English speech. Each flag shows one country where the language
+is widely spoken; many languages are spoken in several countries. 🌐 marks
+languages with no single national flag (Latin, Sanskrit, Tibetan, Yiddish).
 
 </details>
 

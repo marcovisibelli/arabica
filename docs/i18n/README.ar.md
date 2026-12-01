@@ -2,7 +2,7 @@
 
 <h1 align="center" dir="rtl">Arabica: ترجمة فورية وترجمة مصاحبة مباشرة بالذكاء الاصطناعي لأجهزة ماك</h1>
 
-<p align="center"><a href="../../README.md">English</a> · <a href="README.it.md">Italiano</a> · <a href="README.es.md">Español</a> · <a href="README.pt.md">Português</a> · <b>العربية</b> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a></p>
+<p align="center"><a href="../../README.md">🇬🇧 English</a> · <a href="README.it.md">🇮🇹 Italiano</a> · <a href="README.es.md">🇪🇸 Español</a> · <a href="README.pt.md">🇵🇹 Português</a> · <b>🇸🇦 العربية</b> · <a href="README.zh.md">🇨🇳 中文</a> · <a href="README.ja.md">🇯🇵 日本語</a></p>
 
 <p align="center"><a href="https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip"><img src="https://img.shields.io/badge/Download-Arabica%20for%20Mac-6b3a1f?style=for-the-badge&logo=apple&logoColor=white" alt="تنزيل Arabica لأجهزة ماك"></a></p>
 
