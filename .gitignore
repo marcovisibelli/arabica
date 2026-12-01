@@ -1,0 +1,14 @@
+# Build outputs
+/bin/
+/Arabica.app/
+__pycache__/
+*.pyc
+.venv/
+
+# Your calls stay on your Mac
+/sessions/
+/transcripts/
+*.wav
+*.aiff
+
+.DS_Store

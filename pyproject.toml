@@ -1,0 +1,19 @@
+[project]
+name = "arabica"
+version = "0.1.0"
+description = "Arabica — free live captions for your Mac: Arabic or Italian speech to English subtitles, fully local (Whisper on MLX)"
+license = "GPL-2.0-only"
+authors = [{ name = "Marco Visibelli" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx-whisper>=0.4.2",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+arabica = "arabica.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

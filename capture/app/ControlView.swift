@@ -1,0 +1,158 @@
+// SwiftUI control window for the Arabica menu bar app.
+
+import AppKit
+import SwiftUI
+
+final class Model: ObservableObject {
+    @Published var lang: Lang = .ar
+    @Published var record = false
+    @Published var state: EngineState = .idle
+    @Published var hasSessions = false
+
+    var onLang: (Lang) -> Void = { _ in }
+    var onRecord: (Bool) -> Void = { _ in }
+    var onToggle: () -> Void = {}
+    var onOpenSessions: () -> Void = {}
+    var onOpenLast: () -> Void = {}
+    var onPermissions: () -> Void = {}
+
+    var running: Bool { state == .loading || state == .live }
+}
+
+let coffee = Color(red: 0.42, green: 0.23, blue: 0.12)
+
+struct StatusPill: View {
+    let state: EngineState
+    let record: Bool
+
+    var body: some View {
+        let (text, color): (String, Color) = {
+            switch state {
+            case .idle: return ("Stopped", .gray)
+            case .loading: return ("Starting…", .orange)
+            case .live: return record ? ("Live · REC", .red) : ("Live", .green)
+            case .failed: return ("Needs attention", .red)
+            }
+        }()
+        HStack(spacing: 6) {
+            Circle().fill(color).frame(width: 8, height: 8)
+                .shadow(color: color.opacity(state == .live ? 0.8 : 0), radius: 4)
+            Text(text).font(.system(size: 12, weight: .semibold))
+        }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(Capsule().fill(color.opacity(0.14)))
+        .overlay(Capsule().strokeBorder(color.opacity(0.35)))
+    }
+}
+
+struct ControlView: View {
+    @ObservedObject var m: Model
+
+    var logo: NSImage {
+        NSImage(named: "logo") ?? NSApp.applicationIconImage
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            // Header
+            HStack(spacing: 12) {
+                Image(nsImage: logo).resizable().interpolation(.high)
+                    .frame(width: 52, height: 52)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Arabica").font(.system(size: 22, weight: .bold, design: .rounded))
+                    Text("Free live captions")
+                        .font(.system(size: 12)).foregroundStyle(.secondary)
+                }
+                Spacer()
+                StatusPill(state: m.state, record: m.record)
+            }
+
+            // Language
+            VStack(alignment: .leading, spacing: 8) {
+                Text("SPOKEN LANGUAGE")
+                    .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+                Picker("Spoken language", selection: Binding(get: { m.lang }, set: { m.onLang($0) })) {
+                    Text("Arabic").tag(Lang.ar)
+                    Text("Italian").tag(Lang.it)
+                    Text("Auto-detect").tag(Lang.auto)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                HStack(spacing: 6) {
+                    Image(systemName: "captions.bubble")
+                    Text("Captions appear in **English**")
+                }
+                .font(.system(size: 12)).foregroundStyle(.secondary)
+            }
+
+            // Recording
+            HStack(alignment: .center) {
+                Image(systemName: m.record ? "record.circle.fill" : "record.circle")
+                    .font(.system(size: 22))
+                    .foregroundStyle(m.record ? Color.red : Color.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Record the call").font(.system(size: 13, weight: .medium))
+                    Text("Saves audio, original text and subtitles")
+                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Toggle("", isOn: Binding(get: { m.record }, set: { m.onRecord($0) }))
+                    .toggleStyle(.switch).labelsHidden()
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
+
+            if case .failed(let why) = m.state {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(why).font(.system(size: 12))
+                        if why.localizedCaseInsensitiveContains("permission") {
+                            Button("Open Privacy Settings", action: m.onPermissions)
+                                .buttonStyle(.link).font(.system(size: 12))
+                        }
+                    }
+                }
+            }
+
+            // Start / Stop
+            Button(action: m.onToggle) {
+                HStack(spacing: 8) {
+                    if m.state == .loading {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Image(systemName: m.running ? "stop.fill" : "play.fill")
+                    }
+                    Text(m.state == .loading ? "Loading model…" : m.running ? "Stop Captions" : "Start Captions")
+                        .font(.system(size: 14, weight: .semibold))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(m.running ? .red : coffee)
+            .controlSize(.large)
+            .keyboardShortcut(.defaultAction)
+
+            // Footer
+            HStack {
+                Button { m.onOpenSessions() } label: {
+                    Label("Sessions folder", systemImage: "folder")
+                }
+                Spacer()
+                if m.hasSessions {
+                    Button { m.onOpenLast() } label: {
+                        Label("Last session", systemImage: "doc.text")
+                    }
+                }
+            }
+            .buttonStyle(.borderless)
+            .font(.system(size: 12))
+            .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 34)
+        .padding(.bottom, 20)
+        .frame(width: 420)
+    }
+}

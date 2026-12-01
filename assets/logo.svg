@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Arabica logo: a coffee bean whose crease is a sound wave, above two caption lines">
+  <defs>
+    <radialGradient id="bean" cx="38%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#a0623a"/>
+      <stop offset="0.55" stop-color="#6b3a1f"/>
+      <stop offset="1" stop-color="#3b1f0f"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7ecdd"/>
+      <stop offset="1" stop-color="#e8d2b4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded tile -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+
+  <!-- coffee bean, crease drawn as a sound wave -->
+  <g transform="translate(256 220) rotate(-30) scale(0.82)">
+    <ellipse cx="0" cy="0" rx="132" ry="186" fill="url(#bean)"/>
+    <ellipse cx="-42" cy="-82" rx="36" ry="68" fill="#ffffff" opacity="0.10"/>
+    <path d="M0 -174 C -30 -126, 30 -96, 0 -56 C -26 -24, 44 -6, 0 34 C -42 72, 34 94, 0 174"
+          fill="none" stroke="#f7ecdd" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- caption lines -->
+  <rect x="146" y="404" width="220" height="20" rx="10" fill="#3b1f0f"/>
+  <rect x="186" y="436" width="140" height="20" rx="10" fill="#3b1f0f" opacity="0.5"/>
+</svg>
