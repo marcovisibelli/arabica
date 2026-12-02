@@ -3,20 +3,35 @@
 import AppKit
 import SwiftUI
 
+struct AudioInput: Hashable {
+    let id: String
+    let name: String
+}
+
 final class Model: ObservableObject {
     @Published var lang: Lang = .ar
     @Published var record = false
     @Published var state: EngineState = .idle
     @Published var hasSessions = false
+    @Published var input = "system"  // "system", "mic" or "mic:<device id>"
+    @Published var mics: [AudioInput] = []
 
     var onLang: (Lang) -> Void = { _ in }
     var onRecord: (Bool) -> Void = { _ in }
+    var onInput: (String) -> Void = { _ in }
     var onToggle: () -> Void = {}
     var onOpenSessions: () -> Void = {}
     var onOpenLast: () -> Void = {}
     var onPermissions: () -> Void = {}
 
     var running: Bool { state == .installing || state == .loading || state == .live }
+    var usesMic: Bool { input.hasPrefix("mic") }
+    var inputTitle: String {
+        if !usesMic { return "System audio (calls, videos)" }
+        let id = String(input.dropFirst(4))
+        return mics.first { $0.id == id }?.name ?? "Default microphone"
+    }
+
     var busy: Bool { state == .installing || state == .loading }
 }
 
@@ -70,6 +85,24 @@ struct ControlView: View {
                 StatusPill(state: m.state, record: m.record)
             }
 
+            // Audio source
+            VStack(alignment: .leading, spacing: 8) {
+                Text("LISTEN TO")
+                    .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+                Menu {
+                    pick("System audio (calls, videos)", id: "system")
+                    Divider()
+                    pick("Default microphone", id: "mic")
+                    ForEach(m.mics, id: \.id) { mic in pick(mic.name, id: "mic:" + mic.id) }
+                } label: {
+                    dropdown(icon: m.usesMic ? "mic.fill" : "speaker.wave.2.fill", title: m.inputTitle)
+                }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
+                .frame(maxWidth: .infinity)
+            }
+
             // Language
             VStack(alignment: .leading, spacing: 8) {
                 Text("SPOKEN LANGUAGE")
@@ -82,19 +115,7 @@ struct ControlView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: m.lang == .auto ? "sparkles" : "globe")
-                            .foregroundStyle(coffeeLight)
-                        Text(m.lang.title).font(.system(size: 14, weight: .medium))
-                        Spacer()
-                        Image(systemName: "chevron.up.chevron.down")
-                            .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, 12).padding(.vertical, 9)
-                    .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.07)))
-                    .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.primary.opacity(0.10)))
-                    .contentShape(Rectangle())
+                    dropdown(icon: m.lang == .auto ? "sparkles" : "globe", title: m.lang.title)
                 }
                 .menuStyle(.button)
                 .buttonStyle(.plain)
@@ -113,7 +134,7 @@ struct ControlView: View {
                     .font(.system(size: 22))
                     .foregroundStyle(m.record ? Color.red : Color.secondary)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Record the call").font(.system(size: 13, weight: .medium))
+                    Text(m.usesMic ? "Record" : "Record the call").font(.system(size: 13, weight: .medium))
                     Text("Saves audio, original text and subtitles")
                         .font(.system(size: 11)).foregroundStyle(.secondary)
                 }
@@ -181,5 +202,26 @@ struct ControlView: View {
         .padding(.top, 34)
         .padding(.bottom, 20)
         .frame(width: 420)
+    }
+
+    func pick(_ title: String, id: String) -> some View {
+        Button { m.onInput(id) } label: {
+            if id == m.input { Label(title, systemImage: "checkmark") } else { Text(title) }
+        }
+    }
+
+    func dropdown(icon: String, title: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).foregroundStyle(coffeeLight).frame(width: 18)
+            Text(title).font(.system(size: 14, weight: .medium)).lineLimit(1)
+            Spacer()
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .frame(maxWidth: .infinity)
+        .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(0.07)))
+        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.primary.opacity(0.10)))
+        .contentShape(Rectangle())
     }
 }

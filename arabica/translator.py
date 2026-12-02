@@ -1,5 +1,6 @@
-"""Speech (Arabic, Italian, Spanish, Portuguese, Chinese, Japanese, or auto-detected)
--> English, locally with Whisper on MLX."""
+"""Speech (Arabic, Italian, Spanish, Portuguese, Chinese, Japanese, English, or
+auto-detected) -> English, locally with Whisper on MLX. English speech is simply
+transcribed (English -> English captions)."""
 
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ LANGUAGES = {
     "pt": "Portuguese",
     "zh": "Chinese",
     "ja": "Japanese",
+    "en": "English",  # plain transcription: English -> English captions
     "auto": "Auto-detect",  # Whisper language detection; keep last
 }
 
@@ -44,7 +46,7 @@ class Translator:
 
     def translate(self, audio: np.ndarray) -> tuple[str, str]:
         """-> (english_text, detected_language_code)"""
-        return self._run(audio, "translate")
+        return self._run(audio, "transcribe" if self.lang == "en" else "translate")
 
     def transcribe(self, audio: np.ndarray, lang: str | None = None) -> str:
         """Original-language text (for the recorded transcript)."""

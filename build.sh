@@ -110,6 +110,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSScreenCaptureUsageDescription</key><string>Arabica listens to system audio to create live captions.</string>
   <key>NSAudioCaptureUsageDescription</key><string>Arabica listens to system audio to create live captions.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Arabica can listen to a microphone to create live captions.</string>
   <key>ArabicaProjectRoot</key><string>$ROOT</string>
 </dict>
 </plist>

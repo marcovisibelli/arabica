@@ -71,11 +71,14 @@ hard-of-hearing users get captions for any audio on the Mac.
 - 🎧 **No virtual audio driver.** It captures system audio with Apple's
   ScreenCaptureKit, so there's no BlackHole or Loopback to install and no
   sound routing to change.
+- 🎙️ **Or a microphone.** Switch **Listen to** to any microphone (built-in,
+  USB, AirPods, iPhone) to caption people in the room, a talk or a lecture.
 - ⚡ **Real time.** A grey draft line updates while someone speaks. About 1–2
   seconds after they pause, it becomes the final line.
 - 🌍 **99 languages → English.** Six are one click away in the menu (Arabic,
   Italian, Spanish, Portuguese, Chinese, Japanese), and every other
-  language works through auto-detect or `--from <code>`.
+  language works through auto-detect or `--from <code>`. Pick **English**
+  for English → English live captions (accessibility, noisy calls).
 - 📝 **Optional recording.** Saves the call audio, a transcript with the
   original text next to the English, and synced `.srt` subtitles.
 - ☕ **Native menu bar app.** Start, stop, pick the language and toggle
@@ -116,7 +119,8 @@ hard-of-hearing users get captions for any audio on the Mac.
    Python and its packages (about 1 GB, 1–2 minutes), then the Whisper model
    (about 3 GB, one time only).
 5. When macOS asks, allow **Screen & System Audio Recording** (Arabica only
-   uses the audio). Then quit and reopen Arabica.
+   uses the audio). Then quit and reopen Arabica. Using a microphone instead?
+   Allow **Microphone** when asked.
 
 ### Option 2: build from source
 
@@ -190,6 +194,7 @@ OpenAI Whisper supports.
 | 🇵🇹 🇧🇷 Portuguese | 🇬🇧 English | `--from pt` |
 | 🇨🇳 🇹🇼 🇸🇬 Chinese (Mandarin) | 🇬🇧 English | `--from zh` |
 | 🇯🇵 Japanese | 🇬🇧 English | `--from ja` |
+| 🇬🇧 🇺🇸 English (live transcription) | 🇬🇧 English | `--from en` |
 | 🌐 Auto-detect: any language below | 🇬🇧 English | `--from auto` |
 
 **All other languages:** choose **Auto-detect** in the app, or pass the
@@ -271,6 +276,10 @@ Open `audio.wav` with `captions.srt` in VLC or IINA to replay the call with subt
 uv run arabica --from es            # Spanish → English, live system audio
 uv run arabica --from auto          # detect the language for each sentence
 uv run arabica --record             # also save audio + original text
+uv run arabica --input mic          # listen to the default microphone
+uv run arabica --list-mics          # list microphones…
+uv run arabica --input mic --mic BuiltInMicrophoneDevice   # …and pick one
+uv run arabica --from en            # English → English captions
 uv run arabica --file meeting.mp4   # caption a recording instead of live audio
 uv run arabica --no-ui              # captions in the terminal
 uv run arabica --font-size 32 --lines 3

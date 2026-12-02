@@ -61,6 +61,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHumanReadableCopyright</key><string>GPL-2.0 · github.com/marcovisibelli/arabica</string>
   <key>NSScreenCaptureUsageDescription</key><string>Arabica listens to system audio to create live captions.</string>
   <key>NSAudioCaptureUsageDescription</key><string>Arabica listens to system audio to create live captions.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Arabica can listen to a microphone to create live captions.</string>
 </dict>
 </plist>
 PLIST

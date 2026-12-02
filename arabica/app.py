@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 
-from .audio import SR, Segmenter, file_audio, system_audio
+from .audio import SR, Segmenter, file_audio, list_mics, mic_audio, system_audio
 from .paths import SESSIONS
 from .recorder import Session
 from .translator import DEFAULT_MODEL, LANGUAGES, Translator
@@ -134,10 +134,15 @@ def main():
     all_codes = list(LANGUAGES) + [c for c in WHISPER_LANGUAGES if c not in LANGUAGES]
     ap.add_argument("--from", dest="source_lang", choices=all_codes, default="ar", metavar="LANG",
                     help="spoken language: ar (Arabic, default), it (Italian), es (Spanish), "
-                         "pt (Portuguese), zh (Chinese), ja (Japanese), auto (detect per sentence), "
+                         "pt (Portuguese), zh (Chinese), ja (Japanese), en (English, plain transcription), auto (detect per sentence), "
                          "or any other Whisper language code, e.g. de, fr, ko, ru, hi, tr (see README)")
     ap.add_argument("--record", action="store_true",
                     help="save the call audio (audio.wav) and original-language text in the session folder")
+    ap.add_argument("--input", choices=["system", "mic"], default="system",
+                    help="listen to the Mac's system audio (default) or a microphone")
+    ap.add_argument("--mic", metavar="DEVICE_ID",
+                    help="microphone to use with --input mic (default: system input; see --list-mics)")
+    ap.add_argument("--list-mics", action="store_true", help="list microphones and exit")
     ap.add_argument("--file", help="translate an audio/video file instead of system audio (testing)")
     ap.add_argument("--model", default=DEFAULT_MODEL,
                     help="MLX Whisper model (try mlx-community/whisper-medium-mlx for speed)")
@@ -147,6 +152,10 @@ def main():
     ap.add_argument("--lines", type=int, default=2, help="finished caption lines kept on screen")
     ap.add_argument("--no-ui", action="store_true", help="print captions in the terminal only")
     args = ap.parse_args()
+    if args.list_mics:
+        for dev_id, name in list_mics():
+            print(f"{dev_id}\t{name}")
+        return
 
     label = ("any language" if args.source_lang == "auto"
              else LANGUAGES.get(args.source_lang) or WHISPER_LANGUAGES[args.source_lang].title())
@@ -158,7 +167,13 @@ def main():
     print(f"Ready — {label} → English.", flush=True)
     print(f"Saving to {session.dir}{'  (recording audio)' if args.record else ''}", flush=True)
 
-    source = file_audio(args.file) if args.file else system_audio()
+    if args.file:
+        source = file_audio(args.file)
+    elif args.input == "mic":
+        source = mic_audio(args.mic)
+    else:
+        source = system_audio()
+    where = " from the microphone" if args.input == "mic" and not args.file else ""
     p = Pipeline(source, tr, args.partial_every, session, keep_original=args.record)
     p.start()
 
@@ -175,7 +190,7 @@ def main():
         else:
             from .overlay import Overlay
             Overlay(p.events, font_size=args.font_size, history=args.lines,
-                    status=f"Listening for {label}…", badge=f"{label} → English",
+                    status=f"Listening{where} for {label}…", badge=f"{label} → English",
                     recording=args.record).run()
     finally:
         p.stop.set()

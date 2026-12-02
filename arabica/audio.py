@@ -15,16 +15,34 @@ SR = 16_000
 BLOCK = 1_600  # 100 ms
 
 
-def system_audio() -> Iterator[np.ndarray]:
-    """Everything the Mac is playing, via the ScreenCaptureKit helper."""
+def _sysaudio(*args: str) -> list[str]:
     from .paths import helper
 
-    proc = subprocess.Popen([str(helper("sysaudio", "SystemAudioCapture.swift"))],
-                            stdout=subprocess.PIPE)
+    return [str(helper("sysaudio", "SystemAudioCapture.swift")), *args]
+
+
+def system_audio() -> Iterator[np.ndarray]:
+    """Everything the Mac is playing, via the ScreenCaptureKit helper."""
+    proc = subprocess.Popen(_sysaudio(), stdout=subprocess.PIPE)
     try:
         yield from _read_pcm(proc)
     finally:
         proc.kill()
+
+
+def mic_audio(device: str | None = None) -> Iterator[np.ndarray]:
+    """A microphone (the default input when `device` is None)."""
+    proc = subprocess.Popen(_sysaudio("--mic", *([device] if device else [])), stdout=subprocess.PIPE)
+    try:
+        yield from _read_pcm(proc)
+    finally:
+        proc.kill()
+
+
+def list_mics() -> list[tuple[str, str]]:
+    """(device id, name) for every microphone."""
+    out = subprocess.run(_sysaudio("--list-mics"), capture_output=True, text=True, check=True).stdout
+    return [tuple(line.split("\t", 1)) for line in out.splitlines() if "\t" in line]
 
 
 def file_audio(path: str, realtime: bool = True) -> Iterator[np.ndarray]:

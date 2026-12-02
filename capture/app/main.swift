@@ -5,11 +5,12 @@
 // Built into Arabica.app by ./build.sh together with ControlView.swift.
 
 import AppKit
+import AVFoundation
 import ServiceManagement
 import SwiftUI
 
 enum Lang: String, CaseIterable {
-    case ar, it, es, pt, zh, ja, auto
+    case ar, it, es, pt, zh, ja, en, auto
     var title: String {
         switch self {
         case .auto: return "Auto-detect"
@@ -24,6 +25,7 @@ enum Lang: String, CaseIterable {
         case .pt: return "Portuguese"
         case .zh: return "Chinese"
         case .ja: return "Japanese"
+        case .en: return "English"
         case .auto: return "Any language"
         }
     }
@@ -72,6 +74,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var record: Bool {
         get { defaults.bool(forKey: "record") }
         set { defaults.set(newValue, forKey: "record") }
+    }
+    /// "system", "mic" (default microphone) or "mic:<device id>".
+    var input: String {
+        get { defaults.string(forKey: "input") ?? "system" }
+        set { defaults.set(newValue, forKey: "input") }
+    }
+    var usesMic: Bool { input.hasPrefix("mic") }
+    var inputName: String {
+        if !usesMic { return "System audio" }
+        let id = String(input.dropFirst(4))
+        return microphones().first { $0.id == id }?.name ?? "Default microphone"
     }
 
     // MARK: lifecycle
@@ -143,11 +156,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             guard let self, on != self.record else { return }
             self.toggleRecord()
         }
+        model.onInput = { [weak self] i in
+            guard let self, i != self.input else { return }
+            self.input = i
+            self.restartIfRunning()
+            self.refresh()
+        }
         model.onToggle = { [weak self] in self?.toggleEngine() }
         model.onOpenSessions = { [weak self] in self?.openSessions() }
         model.onOpenLast = { [weak self] in self?.openLastSession() }
-        model.onPermissions = { NSWorkspace.shared.open(URL(string:
-            "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!) }
+        model.onPermissions = { [weak self] in self?.openPrivacy() }
     }
 
     @objc func showWindow() {
@@ -200,6 +218,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(target)
         menu.addItem(.separator())
 
+        let listen = NSMenuItem(title: "Listen to", action: nil, keyEquivalent: "")
+        listen.isEnabled = false
+        menu.addItem(listen)
+        let sources = [AudioInput(id: "system", name: "System Audio (calls, videos)"),
+                       AudioInput(id: "mic", name: "Default Microphone")]
+            + microphones().map { AudioInput(id: "mic:" + $0.id, name: $0.name) }
+        for src in sources {
+            let item = NSMenuItem(title: src.name, action: #selector(pickInput(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = src.id
+            item.state = src.id == input ? .on : .off
+            item.indentationLevel = 1
+            menu.addItem(item)
+        }
+        menu.addItem(.separator())
+
         let rec = NSMenuItem(title: "Record Audio + Original Text", action: #selector(toggleRecord),
                              keyEquivalent: "r")
         rec.target = self
@@ -241,8 +275,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .idle: return "Arabica — stopped"
         case .installing: return "First-run setup… (installing Python engine)"
         case .loading: return "Starting… (first run downloads the 3 GB model)"
-        case .live: return record ? "● Live & recording — \(lang.short) → English"
-                                  : "Live — \(lang.short) → English"
+        case .live: return (record ? "● Live & recording — " : "Live — ")
+            + "\(lang.short) → English · \(inputName)"
         case .failed(let why): return "⚠︎ \(why)"
         }
     }
@@ -260,6 +294,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         model.lang = lang
         model.record = record
+        model.input = input
+        model.mics = microphones()
         model.state = state
         model.hasSessions = latestSession() != nil
     }
@@ -276,6 +312,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
               l != lang else { return }
         lang = l
         restartIfRunning()
+    }
+
+    @objc func pickInput(_ sender: NSMenuItem) {
+        guard let i = sender.representedObject as? String, i != input else { return }
+        input = i
+        restartIfRunning()
+        refresh()
+    }
+
+    func microphones() -> [AudioInput] {
+        AVCaptureDevice.DiscoverySession(deviceTypes: [.microphone, .external], mediaType: .audio,
+                                         position: .unspecified)
+            .devices.map { AudioInput(id: $0.uniqueID, name: $0.localizedName) }
+    }
+
+    func openPrivacy() {
+        let pane = usesMic ? "Privacy_Microphone" : "Privacy_ScreenCapture"
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)")!)
     }
 
     @objc func toggleRecord() {
@@ -398,7 +452,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func startEngine() {
+        // Ask for the microphone from the app itself so the prompt names Arabica.
+        if usesMic {
+            switch AVCaptureDevice.authorizationStatus(for: .audio) {
+            case .authorized: break
+            case .notDetermined:
+                AVCaptureDevice.requestAccess(for: .audio) { _ in
+                    DispatchQueue.main.async { self.startEngine() }
+                }
+                return
+            default:
+                state = .failed("Needs Microphone permission")
+                permissionAlert()
+                return
+            }
+        }
         var args = ["--from", lang.rawValue]
+        if usesMic {
+            args += ["--input", "mic"]
+            if input.hasPrefix("mic:") { args += ["--mic", String(input.dropFirst(4))] }
+        }
         if record { args.append("--record") }
         var env = ProcessInfo.processInfo.environment
         env["PYTHONUNBUFFERED"] = "1"
@@ -466,8 +539,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let path = line.dropFirst("Saving to ".count)
                 .components(separatedBy: "  (").first ?? ""
             lastSession = URL(fileURLWithPath: path)
-        } else if line.contains("Screen & System Audio Recording") || line.contains("failed to start") {
-            state = .failed("Needs Screen & System Audio Recording permission")
+        } else if line.contains("No microphone found") || line.contains("Can't use microphone") {
+            state = .failed("Microphone not available — pick another input")
+            stopEngine()
+        } else if line.contains("Grant permission") || line.contains("failed to start") {
+            state = .failed(usesMic ? "Needs Microphone permission"
+                                    : "Needs Screen & System Audio Recording permission")
             stopEngine()
             permissionAlert()
         }
@@ -511,14 +588,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func permissionAlert() {
         NSApp.activate(ignoringOtherApps: true)
         let a = NSAlert()
-        a.messageText = "Arabica needs permission to hear system audio"
-        a.informativeText = "Open System Settings → Privacy & Security → Screen & System Audio Recording, turn on Arabica, then quit and reopen Arabica."
+        a.messageText = usesMic ? "Arabica needs permission to use the microphone"
+                                : "Arabica needs permission to hear system audio"
+        a.informativeText = "Open System Settings → Privacy & Security → "
+            + (usesMic ? "Microphone" : "Screen & System Audio Recording")
+            + ", turn on Arabica, then quit and reopen Arabica."
         a.addButton(withTitle: "Open System Settings")
         a.addButton(withTitle: "Later")
-        if a.runModal() == .alertFirstButtonReturn {
-            NSWorkspace.shared.open(URL(string:
-                "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!)
-        }
+        if a.runModal() == .alertFirstButtonReturn { openPrivacy() }
     }
 }
 
