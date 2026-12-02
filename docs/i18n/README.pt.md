@@ -18,6 +18,8 @@ conta, sem assinatura.
 - 🧠 Tradução de voz com IA, no próprio dispositivo
 - 🌍 Português, espanhol, árabe, italiano, chinês, japonês ou detecção automática → inglês
 - 🎧 Sem driver de áudio virtual (sem BlackHole)
+- 🎙️ Ou um microfone à escolha (reuniões presenciais, aulas)
+- 🇬🇧 Também inglês → inglês (legendas de acessibilidade)
 - 📝 Gravação opcional: áudio, transcrição com o texto original e legendas `.srt`
 - ☕ App na barra de menus
 

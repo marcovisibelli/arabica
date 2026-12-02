@@ -18,6 +18,8 @@ niente account, niente abbonamento.
 - 🧠 Traduzione vocale con AI, sul dispositivo
 - 🌍 Arabo, italiano, spagnolo, portoghese, cinese, giapponese, o rilevamento automatico → inglese
 - 🎧 Nessun driver audio virtuale (niente BlackHole)
+- 🎙️ Oppure un microfono a scelta (incontri in presenza, lezioni)
+- 🇬🇧 Anche inglese → inglese (sottotitoli per l'accessibilità)
 - 📝 Registrazione opzionale: audio, trascrizione con il testo originale e sottotitoli `.srt`
 - ☕ App nella barra dei menu
 

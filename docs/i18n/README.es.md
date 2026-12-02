@@ -18,6 +18,8 @@ Mac**: sin nube, sin cuenta, sin suscripción.
 - 🧠 Traducción de voz con IA, en el dispositivo
 - 🌍 Español, portugués, árabe, italiano, chino, japonés o detección automática → inglés
 - 🎧 Sin controlador de audio virtual (sin BlackHole)
+- 🎙️ O un micrófono a elegir (reuniones presenciales, clases)
+- 🇬🇧 También inglés → inglés (subtítulos de accesibilidad)
 - 📝 Grabación opcional: audio, transcripción con el texto original y subtítulos `.srt`
 - ☕ App en la barra de menús
 

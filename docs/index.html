@@ -23,7 +23,7 @@
  "downloadUrl":"https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip",
  "codeRepository":"https://github.com/marcovisibelli/arabica","image":"https://marcovisibelli.github.io/arabica/logo.png"}
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Arabica free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Arabica is free and open source (GPL-2.0), with no account, API key or subscription."}}, {"@type": "Question", "name": "Does Arabica work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first-run download of the AI model, speech recognition and translation run entirely on your Mac."}}, {"@type": "Question", "name": "Which apps does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any app that plays audio on your Mac: Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, WhatsApp, YouTube and more. No plugin or bot is needed."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese and Japanese are in the menu; the rest work through auto-detect."}}, {"@type": "Question", "name": "Do I need BlackHole or a virtual audio driver?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arabica captures system audio with Apple's ScreenCaptureKit."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Arabica free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Arabica is free and open source (GPL-2.0), with no account, API key or subscription."}}, {"@type": "Question", "name": "Does Arabica work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first-run download of the AI model, speech recognition and translation run entirely on your Mac."}}, {"@type": "Question", "name": "Which apps does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any app that plays audio on your Mac: Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, WhatsApp, YouTube and more. No plugin or bot is needed."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese, Japanese and English (English → English) are in the menu; the rest work through auto-detect."}}, {"@type": "Question", "name": "Do I need BlackHole or a virtual audio driver?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arabica captures system audio with Apple's ScreenCaptureKit."}}, {"@type": "Question", "name": "Can Arabica caption a microphone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose any microphone (built-in, USB, AirPods, iPhone) under Listen to, for in-person meetings, lectures and talks."}}]}</script>
 <style>
 :root{--bg:#faf5ee;--fg:#2a160b;--muted:#7a5a40;--card:#fff;--accent:#6b3a1f;--line:#ead9c3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b110b;--fg:#f7ecdd;--muted:#c9a882;--card:#26180f;--accent:#c98b5a;--line:#3a2618}}
@@ -61,8 +61,8 @@ footer{margin-top:56px;text-align:center;color:var(--muted);font-size:14px}foote
 <section class="grid">
   <div class="card"><h3>🧠 On-device AI</h3><p>OpenAI Whisper large-v3 on Apple Silicon via MLX. Your audio never leaves your Mac.</p></div>
   <div class="card"><h3>💬 Works with any app</h3><p>Zoom, Teams, Meet, Webex, FaceTime, WhatsApp, YouTube — no plugin, no bot in the call.</p></div>
-  <div class="card"><h3>🌍 99 languages → English</h3><p>🇸🇦 🇮🇹 🇪🇸 🇵🇹 🇨🇳 🇯🇵 in one click; 🇩🇪 🇫🇷 🇰🇷 🇷🇺 🇮🇳 🇹🇷 🇳🇱 🇵🇱 🇺🇦 and 90+ more via auto-detect.</p></div>
-  <div class="card"><h3>🎧 No audio drivers</h3><p>Captures system audio with ScreenCaptureKit. No BlackHole, no rerouting.</p></div>
+  <div class="card"><h3>🌍 99 languages → English</h3><p>🇸🇦 🇮🇹 🇪🇸 🇵🇹 🇨🇳 🇯🇵 🇬🇧 in one click (English → English too); 🇩🇪 🇫🇷 🇰🇷 🇷🇺 🇮🇳 🇹🇷 🇳🇱 🇵🇱 🇺🇦 and 90+ more via auto-detect.</p></div>
+  <div class="card"><h3>🎧 System audio or 🎙️ mic</h3><p>Captures system audio with ScreenCaptureKit (no BlackHole, no rerouting), or any microphone for talks and in-person meetings.</p></div>
   <div class="card"><h3>⚡ Real time</h3><p>Draft captions while people speak; the final line about 1–2 s after they pause.</p></div>
   <div class="card"><h3>📝 Optional recording</h3><p>Audio, transcript with the original text, and synced .srt subtitles.</p></div>
 </section>
@@ -78,7 +78,7 @@ footer{margin-top:56px;text-align:center;color:var(--muted);font-size:14px}foote
   <li><a href="https://github.com/marcovisibelli/arabica/releases/latest/download/Arabica-macOS-arm64.zip">Download Arabica</a>, unzip, and move it to Applications.</li>
   <li>First launch: System Settings → Privacy &amp; Security → <b>Open Anyway</b> (the app isn't notarized yet).</li>
   <li>Press <b>Start Captions</b> — the first start sets up the AI engine (~4 GB, once).</li>
-  <li>Allow <b>Screen &amp; System Audio Recording</b>, reopen Arabica, done.</li>
+  <li>Allow <b>Screen &amp; System Audio Recording</b> (or <b>Microphone</b> if you pick a mic), reopen Arabica, done.</li>
 </ol>
 <p>Developers: <code>git clone https://github.com/marcovisibelli/arabica &amp;&amp; cd arabica &amp;&amp; ./build.sh</code></p>
 
@@ -99,8 +99,9 @@ footer{margin-top:56px;text-align:center;color:var(--muted);font-size:14px}foote
 <details><summary>Is Arabica free?</summary><p>Yes. Arabica is free and open source (GPL-2.0), with no account, API key or subscription.</p></details>
 <details><summary>Does Arabica work offline?</summary><p>Yes. After the first-run download of the AI model, speech recognition and translation run entirely on your Mac.</p></details>
 <details><summary>Which apps does it work with?</summary><p>Any app that plays audio on your Mac: Zoom, Microsoft Teams, Google Meet, Webex, FaceTime, WhatsApp, YouTube and more. No plugin or bot is needed.</p></details>
-<details><summary>Which languages are supported?</summary><p>99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese and Japanese are in the menu; the rest work through auto-detect.</p></details>
+<details><summary>Which languages are supported?</summary><p>99 spoken languages captioned in English. Arabic, Italian, Spanish, Portuguese, Chinese, Japanese and English (English → English) are in the menu; the rest work through auto-detect.</p></details>
 <details><summary>Do I need BlackHole or a virtual audio driver?</summary><p>No. Arabica captures system audio with Apple's ScreenCaptureKit.</p></details>
+<details><summary>Can Arabica caption a microphone?</summary><p>Yes. Choose any microphone (built-in, USB, AirPods, iPhone) under <b>Listen to</b>, for in-person meetings, lectures and talks.</p></details>
 
 <footer>
   Arabica is free software under the GPL-2.0 license · <a href="https://github.com/marcovisibelli/arabica">github.com/marcovisibelli/arabica</a>

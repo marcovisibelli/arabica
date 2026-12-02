@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>Live English subtitles for any call, meeting or video on your Mac: Zoom, Microsoft Teams, Google Meet, FaceTime, WhatsApp, YouTube and more.</b><br>
-  🇸🇦 Arabic · 🇮🇹 Italian · 🇪🇸 Spanish · 🇵🇹 Portuguese · 🇨🇳 Chinese · 🇯🇵 Japanese, and 🌍 90+ more languages → 🇬🇧 English.<br>
+  🇸🇦 Arabic · 🇮🇹 Italian · 🇪🇸 Spanish · 🇵🇹 Portuguese · 🇨🇳 Chinese · 🇯🇵 Japanese · 🇬🇧 English, and 🌍 90+ more languages → 🇬🇧 English.<br>
+  🎧 System audio or 🎙️ any microphone.<br>
   On-device AI (OpenAI Whisper on Apple Silicon). Free, open source, offline and private.
 </p>
 
@@ -34,14 +35,16 @@
 </p>
 
 **Arabica** is a free **AI live translator for macOS**. It listens to the
-audio your Mac is playing, turns speech into **real-time English captions**
+audio your Mac is playing (or a microphone you pick), turns speech into **real-time English captions**
 with an on-device speech AI, and shows them in a floating subtitle bar on top
 of every app. It works in any meeting app, needs no plugin or bot in the
 call, and sends nothing to the cloud.
 
 Use it to follow a **meeting in another language**, to watch foreign-language
-videos with **live translated subtitles**, or for accessibility: deaf and
-hard-of-hearing users get captions for any audio on the Mac.
+videos with **live translated subtitles**, to caption a talk, class or
+conversation in the room through a **microphone**, or for accessibility: deaf
+and hard-of-hearing users get live English captions (English → English
+included) for any audio on the Mac.
 
 ## Table of contents
 
@@ -147,9 +150,10 @@ uv run arabica --from ar        # captions for whatever your Mac is playing
 ## Quick start
 
 1. Click the ☕ captions icon in the menu bar, or open Arabica.app to show its window.
-2. Pick the **spoken language**, or **Auto-detect**.
-3. Optionally turn on **Record the call**.
-4. Press **Start Captions** and join your call or play your video.
+2. Choose what to **listen to**: system audio (calls, videos) or a microphone.
+3. Pick the **spoken language** (English for English captions), or **Auto-detect**.
+4. Optionally turn on **Record the call**.
+5. Press **Start Captions** and join your call or play your video.
 
 Caption bar: **drag** to move · **scroll** to change text size · **double-click** or **×** to close.
 
@@ -290,8 +294,10 @@ uv run arabica --model mlx-community/whisper-medium-mlx   # faster, lighter
 
 ```
 system audio ─► sysaudio            Swift + ScreenCaptureKit → 16 kHz mono PCM
+ (or a mic)                          (--mic: AVFoundation capture of any microphone)
              ─► segmenter           splits speech on pauses (energy-based detection)
-             ─► Whisper large-v3    AI speech translation on MLX (task = translate → English)
+             ─► Whisper large-v3    AI speech translation on MLX (task = translate → English;
+                                    English speech is transcribed)
              ─► arabica-overlay     native floating caption bar
              └► session folder      transcript.txt · captions.srt · audio.wav
 Arabica.app  — SwiftUI menu bar app that installs, starts and stops the engine
@@ -300,7 +306,7 @@ Arabica.app  — SwiftUI menu bar app that installs, starts and stops the engine
 | Path | What |
 |---|---|
 | `arabica/` | Python engine: audio, segmenter, AI translator, session recorder |
-| `capture/SystemAudioCapture.swift` | system audio capture (ScreenCaptureKit) |
+| `capture/SystemAudioCapture.swift` | system audio (ScreenCaptureKit) and microphone capture |
 | `capture/CaptionOverlay.swift` | floating caption bar |
 | `capture/app/` | menu bar app and control window (SwiftUI) |
 | `scripts/` | demo, release packaging, SVG renderer |
@@ -337,6 +343,15 @@ You keep hearing the call normally through your speakers or headphones.
 </details>
 
 <details>
+<summary><b>Can it caption a microphone instead of system audio?</b></summary>
+
+Yes. In **Listen to**, pick the default microphone or a specific one
+(built-in, USB, AirPods, iPhone). Useful for in-person meetings, lectures and
+talks. macOS asks for **Microphone** permission the first time. Command line:
+`uv run arabica --input mic` (see `--list-mics` and `--mic <id>`).
+</details>
+
+<details>
 <summary><b>Which AI model does it use? How accurate is it?</b></summary>
 
 OpenAI Whisper large-v3, run with MLX on the Apple Silicon GPU. It works best
@@ -349,7 +364,8 @@ above).
 <summary><b>Which languages does Arabica support?</b></summary>
 
 99 spoken languages, all captioned in English. Arabic, Italian, Spanish,
-Portuguese, Chinese and Japanese are in the app menu. German, French, Korean,
+Portuguese, Chinese, Japanese and English (English → English captions) are
+in the app menu. German, French, Korean,
 Russian, Hindi, Turkish, Dutch, Polish, Ukrainian, Vietnamese, Indonesian,
 Hebrew, Persian, Urdu and every other Whisper language work through
 **Auto-detect** or `--from <code>`. See the
@@ -380,7 +396,8 @@ The permission belongs to an older copy of the app. Run
 
 ## Known issues
 
-- **It hears all system audio.** Mute music and notifications during a call.
+- **It hears all system audio.** Mute music and notifications during a call,
+  or switch **Listen to** to a microphone.
 - Captions appear after a short pause. Long monologues with no pauses are cut
   every 12 seconds.
 - **Auto-detect** decides the language once per sentence. Choosing the language
