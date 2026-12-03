@@ -424,6 +424,9 @@ Other open-source live caption and translation tools worth a look:
 
 ## Contributing
 
+💬 Questions, ideas or want to show how you use Arabica? Join
+[GitHub Discussions](https://github.com/marcovisibelli/arabica/discussions).
+
 Issues and pull requests are welcome, especially new languages, other caption
 languages, Intel or Windows ports, and translations of this README. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
