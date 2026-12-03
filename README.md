@@ -95,6 +95,10 @@ included) for any audio on the Mac.
 [accessibility captions](https://marcovisibelli.github.io/arabica/accessibility-live-captions-mac.html)
 
 <p align="center">
+  <img src="docs/captions.png" width="860" alt="Arabica caption bar: live AI translation of an Arabic call into English captions, centered, newest line at the bottom">
+</p>
+
+<p align="center">
   <img src="docs/splash.gif" width="520" alt="Arabica: real-time AI translation for every call on your Mac, 99 languages to English">
 </p>
 
